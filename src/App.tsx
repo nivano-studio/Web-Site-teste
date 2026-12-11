@@ -5,7 +5,7 @@ import { FAQ_ITEMS, PROGRAM_MODULES } from './data/landingData';
 
 const DESKTOP_DESIGN_WIDTH = 1920;
 const MOBILE_DESIGN_WIDTH = 480;
-const MIN_DESKTOP_ZOOM = 0.8;
+const MIN_DESKTOP_ZOOM = 0.9;
 const MAX_DESKTOP_ZOOM = 2.0;
 
 export function App() {

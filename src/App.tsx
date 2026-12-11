@@ -5,11 +5,20 @@ import { FAQ_ITEMS, PROGRAM_MODULES } from './data/landingData';
 
 const DESKTOP_DESIGN_WIDTH = 1920;
 const MOBILE_DESIGN_WIDTH = 480;
+const MIN_DESKTOP_ZOOM = 0.8;
+const MAX_DESKTOP_ZOOM = 2.0;
 
 export function App() {
   const [viewportWidth, setViewportWidth] = useState<number>(() =>
     typeof window !== 'undefined' ? document.documentElement.clientWidth : DESKTOP_DESIGN_WIDTH,
   );
+  const baseDprRef = useRef<number>(
+    typeof window !== 'undefined' ? Math.max(1, window.devicePixelRatio || 1) : 1,
+  );
+  const [dpr, setDpr] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1,
+  );
+  const [desktopZoom, setDesktopZoom] = useState<number>(MIN_DESKTOP_ZOOM);
   const [stageHeight, setStageHeight] = useState<number>(13044);
   const stageWrapperRef = useRef<HTMLDivElement | null>(null);
 
@@ -35,15 +44,66 @@ export function App() {
   useEffect(() => {
     const onResize = () => {
       setViewportWidth(document.documentElement.clientWidth);
+      setDpr(window.devicePixelRatio || 1);
     };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  const isMobile = viewportWidth < 768;
+  const chromeZoomFactor = dpr / baseDprRef.current;
+  const logicalDesktopWidth = viewportWidth * chromeZoomFactor;
+  const isMobile = logicalDesktopWidth < 768;
   const activeDesignWidth = isMobile ? MOBILE_DESIGN_WIDTH : DESKTOP_DESIGN_WIDTH;
   const defaultStageHeight = isMobile ? 18404 : 13044;
-  const scale = viewportWidth < activeDesignWidth ? viewportWidth / activeDesignWidth : 1;
+  const baseScale = isMobile
+    ? viewportWidth < activeDesignWidth
+      ? viewportWidth / activeDesignWidth
+      : 1
+    : logicalDesktopWidth < activeDesignWidth
+      ? logicalDesktopWidth / activeDesignWidth
+      : 1;
+  const scale = isMobile
+    ? baseScale
+    : Math.max(baseScale * desktopZoom, (baseScale * MIN_DESKTOP_ZOOM) / chromeZoomFactor);
+  const needsHorizontalScroll = !isMobile && activeDesignWidth * scale > viewportWidth + 1;
+
+  useEffect(() => {
+    if (isMobile) return;
+
+    const handleWheelZoom = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      setDesktopZoom((prev) => {
+        const next = e.deltaY < 0 ? prev + 0.1 : prev - 0.1;
+        return Math.min(MAX_DESKTOP_ZOOM, Math.max(MIN_DESKTOP_ZOOM, Math.round(next * 100) / 100));
+      });
+    };
+
+    const handleKeyZoom = (e: KeyboardEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') {
+        e.preventDefault();
+        setDesktopZoom((prev) =>
+          Math.min(MAX_DESKTOP_ZOOM, Math.round((prev + 0.1) * 100) / 100),
+        );
+      } else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') {
+        e.preventDefault();
+        setDesktopZoom((prev) =>
+          Math.max(MIN_DESKTOP_ZOOM, Math.round((prev - 0.1) * 100) / 100),
+        );
+      } else if (e.key === '0' || e.code === 'Numpad0') {
+        e.preventDefault();
+        setDesktopZoom(MIN_DESKTOP_ZOOM);
+      }
+    };
+
+    window.addEventListener('wheel', handleWheelZoom, { passive: false });
+    window.addEventListener('keydown', handleKeyZoom);
+    return () => {
+      window.removeEventListener('wheel', handleWheelZoom);
+      window.removeEventListener('keydown', handleKeyZoom);
+    };
+  }, [isMobile]);
 
   useEffect(() => {
     if (!stageWrapperRef.current) return;
@@ -77,9 +137,9 @@ export function App() {
         style={{
           width: '100%',
           display: 'flex',
-          justifyContent: 'center',
+          justifyContent: needsHorizontalScroll ? 'flex-start' : 'center',
           backgroundColor: '#648bb2',
-          overflowX: 'hidden',
+          overflowX: needsHorizontalScroll ? 'auto' : 'hidden',
         }}
       >
         <div
@@ -117,6 +177,7 @@ export function App() {
                 onCtaClick={scrollToOffer}
                 onWhatsappClick={() => setWhatsappNotice(true)}
                 onVideoClick={(label) => setActiveVideoModal(label)}
+                stageScale={scale}
               />
             )}
           </div>

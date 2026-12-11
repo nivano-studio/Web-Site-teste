@@ -20,6 +20,7 @@ interface LandingPageDesktopProps {
   onCtaClick: () => void;
   onWhatsappClick: () => void;
   onVideoClick: (label: string) => void;
+  stageScale?: number;
 }
 
 const DEFAULT_MODULES_HEIGHT = 1288.193;
@@ -33,6 +34,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
   onCtaClick,
   onWhatsappClick,
   onVideoClick,
+  stageScale = 1,
 }) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const floatingBarRef = useRef<HTMLDivElement | null>(null);
@@ -145,7 +147,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
 
   useEffect(() => {
     floatingSyncRef.current?.();
-  }, [totalHeight]);
+  }, [totalHeight, stageScale]);
 
   return (
     <div

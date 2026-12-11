@@ -1,0 +1,150 @@
+:root {
+  --color-bg-blue: #648bb2;
+  --color-blue-deep: #5a84af;
+  --color-blue-dark: #3a5c7c;
+  --color-cream: #f5f5e8;
+  --color-cream-alt: #e3e3c8;
+  --color-yellow: #f1eabb;
+  --color-yellow-card: #f4ebb4;
+  --color-pink: #de9aa5;
+  --color-pink-ring: rgba(222, 154, 165, 0.5);
+  --color-pink-soft: #ffcfd7;
+  --color-olive: #9a9e6a;
+  --color-olive-soft: #dcdfaf;
+  --color-mint: #d9e3e0;
+  --color-sky-soft: #a4c3e2;
+  --color-brown: #4f4235;
+  --color-taupe-soft: #d7c3af;
+  --color-border-subtle: rgba(127, 124, 104, 0.15);
+
+  --font-display: 'DK Longreach', 'Barlow Condensed', 'Oswald', sans-serif;
+  --font-sans: 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif;
+  --font-inter: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-blue);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg-blue);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Shared CTA button interaction */
+.lp-cta-btn {
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+}
+
+.lp-cta-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+.lp-cta-btn:active {
+  transform: translateY(0);
+}
+
+/* Interactive accordion items */
+.lp-accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Testimonial card hover */
+.lp-testimonial-card {
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.lp-testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(79, 66, 53, 0.12);
+}
+
+.lp-testimonial-card:hover .lp-play-icon {
+  transform: scale(1.06);
+}
+
+.lp-play-icon {
+  transition: transform 0.22s ease;
+}
+
+/* Modal backdrop */
+.lp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(31, 44, 58, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lp-modal-card {
+  background: var(--color-cream);
+  color: var(--color-brown);
+  border-radius: 28px;
+  border: 1px solid var(--color-border-subtle);
+  max-width: 460px;
+  width: 100%;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Mobile responsiveness helper */
+.lp-mobile-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg-blue);
+  overflow-x: hidden;
+  padding-bottom: 32px;
+}
+
+.lp-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.lp-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

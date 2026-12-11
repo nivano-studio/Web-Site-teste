@@ -131,15 +131,6 @@ button {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
-/* Mobile responsiveness helper */
-.lp-mobile-container {
-  width: 100%;
-  min-height: 100vh;
-  background-color: var(--color-bg-blue);
-  overflow-x: hidden;
-  padding-bottom: 32px;
-}
-
 .lp-no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

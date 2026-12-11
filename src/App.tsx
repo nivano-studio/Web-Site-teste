@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { LandingPageDesktop } from './components/LandingPageDesktop';
-import { LandingPageMobile } from './components/LandingPageMobile';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { FAQ_ITEMS, PROGRAM_MODULES } from './data/landingData';
+
+const LandingPageDesktop = lazy(() =>
+  import('./components/LandingPageDesktop').then((m) => ({ default: m.LandingPageDesktop })),
+);
+const LandingPageMobile = lazy(() =>
+  import('./components/LandingPageMobile').then((m) => ({ default: m.LandingPageMobile })),
+);
 
 const DESKTOP_DESIGN_WIDTH = 1920;
 const MOBILE_DESIGN_WIDTH = 480;
@@ -158,28 +163,40 @@ export function App() {
               transformOrigin: 'top left',
             }}
           >
-            {isMobile ? (
-              <LandingPageMobile
-                openModules={openModules}
-                onToggleModule={handleToggleModule}
-                openFaqs={openFaqs}
-                onToggleFaq={handleToggleFaq}
-                onCtaClick={scrollToOffer}
-                onWhatsappClick={() => setWhatsappNotice(true)}
-                onVideoClick={(label) => setActiveVideoModal(label)}
-              />
-            ) : (
-              <LandingPageDesktop
-                openModules={openModules}
-                onToggleModule={handleToggleModule}
-                openFaqs={openFaqs}
-                onToggleFaq={handleToggleFaq}
-                onCtaClick={scrollToOffer}
-                onWhatsappClick={() => setWhatsappNotice(true)}
-                onVideoClick={(label) => setActiveVideoModal(label)}
-                stageScale={scale}
-              />
-            )}
+            <Suspense
+              fallback={
+                <div
+                  style={{
+                    width: `${activeDesignWidth}px`,
+                    height: `${defaultStageHeight}px`,
+                    backgroundColor: '#648bb2',
+                  }}
+                />
+              }
+            >
+              {isMobile ? (
+                <LandingPageMobile
+                  openModules={openModules}
+                  onToggleModule={handleToggleModule}
+                  openFaqs={openFaqs}
+                  onToggleFaq={handleToggleFaq}
+                  onCtaClick={scrollToOffer}
+                  onWhatsappClick={() => setWhatsappNotice(true)}
+                  onVideoClick={(label) => setActiveVideoModal(label)}
+                />
+              ) : (
+                <LandingPageDesktop
+                  openModules={openModules}
+                  onToggleModule={handleToggleModule}
+                  openFaqs={openFaqs}
+                  onToggleFaq={handleToggleFaq}
+                  onCtaClick={scrollToOffer}
+                  onWhatsappClick={() => setWhatsappNotice(true)}
+                  onVideoClick={(label) => setActiveVideoModal(label)}
+                  stageScale={scale}
+                />
+              )}
+            </Suspense>
           </div>
         </div>
       </div>
@@ -199,8 +216,8 @@ export function App() {
               {activeVideoModal}
             </h3>
             <p style={{ fontSize: '16px', lineHeight: 1.4, marginBottom: '20px' }}>
-              Espacio reservado en el diseño para el video testimonial de alumnos de la comunidad de{' '}
-              <strong>Creador de Contenido en 30 Días</strong>.
+              Espaço reservado no layout para o vídeo de depoimento dos alunos da comunidade de{' '}
+              <strong>Criador de Conteúdo em 30 Dias</strong>.
             </p>
             <button
               type="button"
@@ -217,7 +234,7 @@ export function App() {
                 cursor: 'pointer',
               }}
             >
-              CERRAR
+              FECHAR
             </button>
           </div>
         </div>
@@ -238,8 +255,8 @@ export function App() {
               SUPORTE WHATSAPP
             </h3>
             <p style={{ fontSize: '16px', lineHeight: 1.4, marginBottom: '20px' }}>
-              Conecta este botón con el enlace oficial de WhatsApp de tu equipo o checkout para
-              atender dudas en tiempo real.
+              Conecte este botão ao link oficial do WhatsApp da sua equipe ou checkout para tirar
+              dúvidas em tempo real.
             </p>
             <button
               type="button"

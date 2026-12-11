@@ -183,8 +183,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/hero-1.png"
-          alt="Paula Fukuda Hero"
+          src="/assets/hero-1.webp"
+          alt="Paula Fukuda"
+          fetchPriority="high"
+          decoding="async"
           style={{
             position: 'absolute',
             inset: 0,
@@ -227,6 +229,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           <img
             src="/assets/faq-bg-curve.svg"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ display: 'block', width: '2769.677px', height: '2802.583px' }}
           />
         </div>
@@ -250,8 +254,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/hero-3.png"
+          src="/assets/hero-3.webp"
           alt="Paula Fukuda com microfone"
+          loading="lazy"
+          decoding="async"
           style={{
             position: 'absolute',
             inset: 0,
@@ -281,8 +287,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/bg-curve-bottom.svg"
+          src="/assets/bg-curve-mid.svg"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ display: 'block', width: '2010.02px', height: '2089.69px' }}
         />
       </div>
@@ -306,6 +314,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/bg-curve-mid.svg"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ display: 'block', width: '2010.02px', height: '2089.69px' }}
         />
       </div>
@@ -336,6 +346,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           <img
             src="/assets/bg-curve-top.svg"
             alt=""
+            decoding="async"
             style={{ display: 'block', width: '2874.476px', height: '2836.431px' }}
           />
         </div>
@@ -356,8 +367,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/hero-2.png"
+          src="/assets/hero-2.webp"
           alt="Paula Fukuda"
+          loading="lazy"
+          decoding="async"
           style={{
             position: 'absolute',
             inset: 0,
@@ -390,8 +403,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           zIndex: 8,
         }}
       >
-        <p style={{ lineHeight: 1.05 }}>PREGUNTAS </p>
-        <p style={{ lineHeight: 1.05, color: '#de9aa5' }}>Y RESPUESTAS</p>
+        <p style={{ lineHeight: 1.05 }}>PERGUNTAS </p>
+        <p style={{ lineHeight: 1.05, color: '#de9aa5' }}>E RESPOSTAS</p>
       </div>
 
       {/* Layer 9 (1:69) — Frame 43 (Offer Stack & Pricing) */}
@@ -427,9 +440,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <span style={{ color: '#f1eabb' }}>
-            ESTO ES TODO LO QUE TE LLEVAS SI INGRESAS HOY MISMO
+            ISSO É TUDO O QUE VOCÊ LEVA SE ENTRAR HOJE MESMO
           </span>
-          {' A "CREADOR DE CONTENIDO EN 30 DÍAS"'}
+          {' NO "CRIADOR DE CONTEÚDO EM 30 DIAS"'}
         </p>
 
         <div
@@ -509,6 +522,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                         <img
                           src="/assets/arrow-olive-sm.svg"
                           alt=""
+                          loading="lazy"
+                          decoding="async"
                           style={{ width: '38px', height: '38px', flexShrink: 0, display: 'block' }}
                         />
                       ) : (
@@ -612,6 +627,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                     <img
                       src="/assets/strike-pink.svg"
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         position: 'absolute',
                         left: '-0.16%',
@@ -651,7 +668,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Tu inversión en Creador de Contenido en 30 días SOLO POR HOY
+                Seu investimento no Criador de Conteúdo em 30 Dias SOMENTE HOJE
               </p>
               <p
                 data-node-id="1:151"
@@ -672,7 +689,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               </p>
               <CtaButton
                 nodeId="1:152"
-                label="¡QUIERO ACCEDER AHORA!"
+                label="QUERO ACESSAR AGORA!"
                 variant="pink-75"
                 onClick={onCtaClick}
               />
@@ -708,6 +725,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               <img
                 src="/assets/danger-triangle.svg"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{ width: '21px', height: '21px', flexShrink: 0, display: 'block' }}
               />
               <p
@@ -721,7 +740,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   color: '#4f4235',
                 }}
               >
-                IMPORTANTE: Las clases pre grabadas se irán liberando de manera progresiva
+                IMPORTANTE: As aulas gravadas serão liberadas de forma progressiva
               </p>
             </div>
           </div>
@@ -763,8 +782,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             zIndex: 2,
           }}
         >
-          <span>Mira lo que dicen algunos </span>
-          <span style={{ color: '#de9aa5' }}>alumnos de mi comunidad</span>
+          <span>Veja o que dizem alguns </span>
+          <span style={{ color: '#de9aa5' }}>alunos da minha comunidade</span>
         </p>
 
         {/* 1:162 — CTA */}
@@ -780,7 +799,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         >
           <CtaButton
             nodeId="1:162"
-            label="¡QUIERO ACCEDER AHORA!"
+            label="QUERO ACESSAR AGORA!"
             variant="pink-75"
             onClick={onCtaClick}
           />
@@ -834,6 +853,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src={item.icon}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   className="lp-play-icon"
                   style={{
                     position: 'absolute',
@@ -877,6 +898,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             <img
               src="/assets/detalhe-curve.svg"
               alt=""
+              loading="lazy"
+              decoding="async"
               style={{ display: 'block', width: '1861.719px', height: '1407.352px' }}
             />
           </div>
@@ -927,8 +950,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/bonus-bg-1.png"
-                  alt="Sesiones en vivo con Pau"
+                  src="/assets/bonus-bg-1.webp"
+                  alt="Sessões ao vivo com a Pau"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -997,7 +1022,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                     textTransform: 'uppercase',
                   }}
                 >
-                  Sesiones en vivo de corrección y feedback con Pau.
+                  Sessões ao vivo de análise e feedback com a Pau.
                 </p>
               </div>
             </div>
@@ -1029,8 +1054,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/bonus-1-pau.png"
-                  alt="Clase especial de Marca Personal"
+                  src="/assets/bonus-1-pau.webp"
+                  alt="Aula especial de Marca Pessoal"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -1099,7 +1126,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                     textTransform: 'uppercase',
                   }}
                 >
-                  Clase especial de Marca Personal con invitada especial.
+                  Aula especial de Marca Pessoal com convidada especial.
                 </p>
               </div>
             </div>
@@ -1131,8 +1158,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/bonus-3-pau.png"
-                  alt="Acceso garantizado a futuras actualizaciones"
+                  src="/assets/bonus-3-pau.webp"
+                  alt="Acesso garantido a futuras atualizações"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -1161,6 +1190,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src="/assets/tick-white-59.svg"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '59.25px', height: '59.25px', display: 'block' }}
                 />
               </div>
@@ -1222,7 +1253,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                     textTransform: 'uppercase',
                   }}
                 >
-                  Acceso garantizado a futuras actualizaciones del programa.
+                  Acesso garantido a futuras atualizações do programa.
                 </p>
               </div>
             </div>
@@ -1260,8 +1291,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/bonus-4-templates.png"
-                  alt="+18 Plantillas prácticas"
+                  src="/assets/bonus-4-templates.webp"
+                  alt="+18 Templates práticos"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -1329,8 +1362,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                     textTransform: 'uppercase',
                   }}
                 >
-                  <p>+18 Plantillas prácticas para </p>
-                  <p>que apliques lo aprendido.</p>
+                  <p>+18 Templates práticos para </p>
+                  <p>você aplicar o que aprendeu.</p>
                 </div>
               </div>
             </div>
@@ -1362,8 +1395,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/bonus-5-pau.png"
-                  alt="Clase en vivo de Mentalidad y creencias limitantes"
+                  src="/assets/bonus-5-pau.webp"
+                  alt="Aula ao vivo de Mentalidade e crenças limitantes"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -1387,6 +1422,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src="/assets/rec-icon.svg"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '69px', height: '69px', display: 'block' }}
                 />
               </div>
@@ -1448,7 +1485,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                     textTransform: 'uppercase',
                   }}
                 >
-                  Clase en vivo de Mentalidad y creencias limitantes
+                  Aula ao vivo de Mentalidade e crenças limitantes
                 </p>
               </div>
             </div>
@@ -1476,8 +1513,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/flower-pink-lg.png"
+          src="/assets/flower-pink-lg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -1499,8 +1538,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/sunburst-yellow.png"
+          src="/assets/sunburst-yellow.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -1523,6 +1564,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/squiggle-pink.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -1545,6 +1588,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/squiggle-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -1621,6 +1666,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   <img
                     src="/assets/mentor-bg-curve-1.svg"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     style={{ display: 'block', width: '1111.35px', height: '1158.08px' }}
                   />
                 </div>
@@ -1649,6 +1696,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   <img
                     src="/assets/mentor-bg-curve-2.svg"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     style={{ display: 'block', width: '675.969px', height: '704.39px' }}
                   />
                 </div>
@@ -1668,8 +1717,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/mentor-shadow.png"
+                  src="/assets/mentor-shadow.webp"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </div>
@@ -1689,8 +1740,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/phones-mockup.png"
-                  alt="Mockups de redes sociales"
+                  src="/assets/phones-mockup.webp"
+                  alt="Mockups de redes sociais"
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </div>
@@ -1710,8 +1763,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 }}
               >
                 <img
-                  src="/assets/mentor-pau.png"
+                  src="/assets/mentor-pau.webp"
                   alt="Paula Fukuda"
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
                 />
               </div>
@@ -1768,6 +1823,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   <img
                     src="/assets/mentor-avatar.png"
                     alt="Paula Fukuda"
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       position: 'absolute',
                       left: '-6.875px',
@@ -1832,6 +1889,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src="/assets/instagram-icon.svg"
                   alt="Instagram"
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '35.671px', height: '35.671px', display: 'block' }}
                 />
               </div>
@@ -1877,8 +1936,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 textTransform: 'uppercase',
               }}
             >
-              <p>TU MENTORA </p>
-              <p>EN ESTE CAMINO</p>
+              <p>SUA MENTORA </p>
+              <p>NESTA JORNADA</p>
             </div>
 
             <div
@@ -1901,21 +1960,21 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   textTransform: 'uppercase',
                 }}
               >
-                Hola! Soy Pau!
+                Olá! Eu sou a Pau!
               </p>
               <p style={{ marginBottom: 0 }}>
                 <span style={{ lineHeight: 1.8 }}>
-                  {'Soy experta en estrategias orgánicas de redes sociales y '}
+                  {'Sou especialista em estratégias orgânicas de redes sociais e '}
                 </span>
                 <span style={{ lineHeight: 1.2 }}>
-                  creación de contenido. He facturado más de 1 millón de dólares utilizando solo el
-                  poder del contenido auténtico en plataformas como Instagram y TikTok.
+                  criação de conteúdo. Já faturei mais de 1 milhão de dólares usando apenas o poder
+                  do conteúdo autêntico em plataformas como Instagram e TikTok.
                 </span>
               </p>
               <p style={{ lineHeight: 1.2, marginTop: '24px' }}>
-                te compartiré todos mis secretos de las redes sociales que me han permitido vivir de
-                esto hace casi 5 años, tanto si quieres destacar en tu marca personal, trabajar como
-                estratega de contenido o vivir creando contenido como UGC colaborando con marcas.
+                Vou compartilhar com você todos os meus segredos das redes sociais que me permitem
+                viver disso há quase 5 anos, seja para se destacar com sua marca pessoal, trabalhar
+                como estrategista de conteúdo ou viver criando conteúdo UGC em parceria com marcas.
               </p>
               <p
                 style={{
@@ -1924,13 +1983,13 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   marginTop: '24px',
                 }}
               >
-                ¡Es momento de crear tu negocio digital!
+                É hora de criar seu negócio digital!
               </p>
             </div>
 
             <CtaButton
               nodeId="1:357"
-              label="¡QUIERO ACCEDER AHORA!"
+              label="QUERO ACESSAR AGORA!"
               variant="pink-70"
               onClick={onCtaClick}
             />
@@ -1944,6 +2003,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             <img
               src="/assets/ig-ui-bar.svg"
               alt=""
+              loading="lazy"
+              decoding="async"
               style={{ display: 'block', width: '334px', height: '22.973px' }}
             />
           </div>
@@ -1970,8 +2031,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           zIndex: 16,
         }}
       >
-        <p>{'CONTENIDO '}</p>
-        <p style={{ color: '#f1eabb' }}>DEL PROGRAMA</p>
+        <p>{'CONTEÚDO '}</p>
+        <p style={{ color: '#f1eabb' }}>DO PROGRAMA</p>
       </div>
 
       {/* Layer 17 (1:374) — Frame 23 (7 Formas Background Card) */}
@@ -2011,6 +2072,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             <img
               src="/assets/curve-frame23.svg"
               alt=""
+              loading="lazy"
+              decoding="async"
               style={{ display: 'block', width: '1025.34px', height: '1068.45px' }}
             />
           </div>
@@ -2029,8 +2092,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <img
-            src="/assets/sunburst-yellow.png"
+            src="/assets/sunburst-yellow.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -2058,8 +2123,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <span>7 Formas de </span>
-        <span style={{ color: '#de9aa5' }}>monetizar como creador </span>
-        <span>de contenido</span>
+        <span style={{ color: '#de9aa5' }}>monetizar como criador </span>
+        <span>de conteúdo</span>
       </p>
 
       {/* Layer 19 (1:378) — Frame 1171275551 */}
@@ -2091,8 +2156,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          <span>{'CREAR CONTENIDO VA MUCHO MÁS ALLÁ '}</span>
-          <span style={{ color: '#f1eabb' }}>QUE SOLO GRABAR VIDEOS</span>
+          <span>{'CRIAR CONTEÚDO VAI MUITO ALÉM '}</span>
+          <span style={{ color: '#f1eabb' }}>DE APENAS GRAVAR VÍDEOS</span>
         </p>
 
         <div
@@ -2107,8 +2172,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <p style={{ lineHeight: 1.2 }}>
-            Si alguna vez has pensado que crear contenido es solo bailar en TikTok o hacer trends,
-            déjame decirte que has estado viendo solo la punta del iceberg.
+            Se você já pensou que criar conteúdo é só dançar no TikTok ou fazer trends, deixe-me
+            dizer que você estava vendo apenas a ponta do iceberg.
           </p>
           <p
             style={{
@@ -2122,11 +2187,11 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               marginBottom: '24px',
             }}
           >
-            El contenido es el nuevo negocio digital.
+            O conteúdo é o novo negócio digital.
           </p>
           <p style={{ fontWeight: 700, lineHeight: 1.2 }}>
-            Y aprender esta habilidad te puede abrir puertas a oportunidades que quizás ni
-            imaginabas:
+            E aprender essa habilidade pode abrir portas para oportunidades que você talvez nem
+            imaginava:
           </p>
         </div>
       </div>
@@ -2159,12 +2224,12 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             color: '#4f4235',
           }}
         >
-          <span>Conviertas tu creatividad y pasión </span>
-          <span style={{ fontWeight: 700 }}>en tu fuente principal de ingresos.</span>
+          <span>Transforme sua criatividade e paixão </span>
+          <span style={{ fontWeight: 700 }}>na sua principal fonte de renda.</span>
         </p>
         <CtaButton
           nodeId="1:383"
-          label="¡QUIERO UNIRME AHORA!"
+          label="QUERO ENTRAR AGORA!"
           variant="pink-70"
           onClick={onCtaClick}
         />
@@ -2208,6 +2273,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             <img
               src="/assets/curve-frame13.svg"
               alt=""
+              decoding="async"
               style={{ display: 'block', width: '1044.39px', height: '1088.3px' }}
             />
           </div>
@@ -2239,13 +2305,13 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               color: '#4f4235',
             }}
           >
-            <span>{'Si le diste check a al menos una de estas, '}</span>
-            <span style={{ fontWeight: 700 }}>{'"Creador de Contenido en 30 Días"'}</span>
-            <span>{' es el programa que necesitas. '}</span>
+            <span>{'Se deu check em pelo menos uma dessas, '}</span>
+            <span style={{ fontWeight: 700 }}>{'"Criador de Conteúdo em 30 Dias"'}</span>
+            <span>{' é o programa que você precisa. '}</span>
           </p>
           <CtaButton
             nodeId="1:390"
-            label="¡QUIERO UNIRME AHORA!"
+            label="QUERO ENTRAR AGORA!"
             variant="pink-70"
             onClick={onCtaClick}
           />
@@ -2266,8 +2332,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <img
-            src="/assets/sunburst-yellow.png"
+            src="/assets/sunburst-yellow.webp"
             alt=""
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -2291,7 +2358,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <span>{'ESTE PROGRAMA '}</span>
-          <span style={{ color: '#de9aa5' }}>ES PARA TI SI…</span>
+          <span style={{ color: '#de9aa5' }}>É PARA VOCÊ SE…</span>
         </p>
 
         {/* Checklist Yellow Box (1:395) */}
@@ -2343,6 +2410,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src="/assets/tick-white-36.svg"
                   alt=""
+                  decoding="async"
                   style={{ width: '36px', height: '36px', display: 'block' }}
                 />
               </div>
@@ -2381,6 +2449,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           <img
             src="/assets/squiggle-pink.png"
             alt=""
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -2430,6 +2499,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src="/assets/check-box-monetize.svg"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '48px', height: '48px', flexShrink: 0, display: 'block' }}
                 />
                 <p
@@ -2483,6 +2554,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src="/assets/check-box-monetize.svg"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '48px', height: '48px', flexShrink: 0, display: 'block' }}
                 />
                 <p
@@ -2588,6 +2661,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 <img
                   src="/assets/arrow-olive-box.svg"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '48px', height: '48px', flexShrink: 0, display: 'block' }}
                 />
                 <p
@@ -2619,7 +2694,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           >
             <CtaButton
               nodeId="1:501"
-              label="¡QUIERO UNIRME AHORA!"
+              label="QUERO ENTRAR AGORA!"
               variant="pink-70"
               onClick={onCtaClick}
             />
@@ -2670,10 +2745,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             }}
           >
             <span>
-              {'"Creador de Contenido en 30 Días" no es solo un curso, es el primer paso para '}
+              {'"Criador de Conteúdo em 30 Dias" não é só um curso, é o primeiro passo para '}
             </span>
             <span style={{ color: '#f1eabb' }}>
-              que conviertas tu creatividad y pasión en tu fuente principal de ingresos.
+              você transformar sua criatividade e paixão na sua principal fonte de renda.
             </span>
           </p>
           <p
@@ -2685,16 +2760,16 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               lineHeight: 1.2,
             }}
           >
-            <span>Este programa intensivo está diseñado para que</span>
+            <span>Este programa intensivo foi criado para que</span>
             <span style={{ fontWeight: 700 }}>
-              {' en 5 semanas logres estructurar, crear y monetizar contenido de manera estratégica.'}
+              {' em 5 semanas você consiga estruturar, criar e monetizar conteúdo de forma estratégica.'}
             </span>
           </p>
         </div>
 
         <CtaButton
           nodeId="1:528"
-          label="¡ÚNETE Y EMPIEZA TU TRANSFORMACIÓN!"
+          label="ENTRE E COMECE SUA TRANSFORMAÇÃO!"
           variant="pink-75"
           onClick={onCtaClick}
         />
@@ -2778,11 +2853,12 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                             : '/assets/module-arrow-closed.svg'
                       }
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         width: '38.4px',
                         height: '38.146px',
                         display: 'block',
-                        transform: isOpen && idx > 0 ? 'rotate(180deg)' : undefined,
                       }}
                     />
                   </span>
@@ -2881,11 +2957,12 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                     <img
                       src={isOpen ? '/assets/faq-arrow-open.svg' : '/assets/faq-arrow-closed.svg'}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         width: '38.4px',
                         height: '38.146px',
                         display: 'block',
-                        transform: isOpen && idx > 0 ? 'rotate(180deg)' : undefined,
                       }}
                     />
                   </span>
@@ -2939,9 +3016,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <p>
-            <span style={{ color: '#de9aa5' }}>BONOS EXCLUSIVOS</span>{' '}
+            <span style={{ color: '#de9aa5' }}>BÔNUS EXCLUSIVOS</span>{' '}
           </p>
-          <p>(SOLO POR TIEMPO LIMITADO)</p>
+          <p>(APENAS POR TEMPO LIMITADO)</p>
         </div>
       </div>
 
@@ -2994,9 +3071,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 textTransform: 'uppercase',
               }}
             >
-              <p>{'ÚNETE A "CREADOR DE CONTENIDO EN 30 DÍAS"\u00A0'}</p>
+              <p>{'ENTRE NO "CRIADOR DE CONTEÚDO EM 30 DIAS"\u00A0'}</p>
               <p style={{ color: '#f1eabb' }}>
-                TRANSFORMA TU PASIÓN EN UN NEGOCIO RENTABLE
+                TRANSFORME SUA PAIXÃO EM UM NEGÓCIO RENTÁVEL
               </p>
             </div>
             <p
@@ -3009,18 +3086,18 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               }}
             >
               <span>
-                Aprende a crear contenido estratégico, hacer crecer tu audiencia y generar un
-                ecosistema digital sostenible
+                Aprenda a criar conteúdo estratégico, fazer sua audiência crescer e gerar um
+                ecossistema digital sustentável
               </span>
               <span style={{ fontWeight: 700 }}>
-                , incluso si nunca has grabado un solo video en tu vida.
+                , mesmo que nunca tenha gravado um único vídeo na vida.
               </span>
               <span>{' 🎥✨'}</span>
             </p>
           </div>
           <CtaButton
             nodeId="1:694"
-            label="¡QUIERO UNIRME AHORA!"
+            label="QUERO ENTRAR AGORA!"
             variant="pink-70"
             onClick={onCtaClick}
           />
@@ -3049,6 +3126,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/money-briefcase.svg"
           alt=""
+          decoding="async"
           style={{ width: '46px', height: '46px', flexShrink: 0, display: 'block' }}
         />
         <p
@@ -3064,8 +3142,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          <span style={{ color: '#f5f5e8' }}>Conviertas tu creatividad y pasión</span>{' '}
-          <span>en tu fuente principal de ingresos.</span>
+          <span style={{ color: '#f5f5e8' }}>Transforme sua criatividade e paixão</span>{' '}
+          <span>na sua principal fonte de renda.</span>
         </p>
       </div>
 
@@ -3104,8 +3182,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/flower-icon.png"
+          src="/assets/flower-icon.webp"
           alt=""
+          decoding="async"
           style={{
             width: '54px',
             height: '54.425px',
@@ -3138,7 +3217,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               textTransform: 'uppercase',
             }}
           >
-            Inscripciones abiertas desde el 27 al 01 de Setiembre
+            Inscrições abertas de 27 a 01 de Setembro
           </p>
           <p
             data-node-id="1:734"
@@ -3149,7 +3228,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               whiteSpace: 'nowrap',
             }}
           >
-            Empieza HOY y sé parte de esta 4ta generación de creadores.
+            Comece HOJE e faça parte desta 4ª geração de criadores.
           </p>
         </div>
       </div>
@@ -3284,6 +3363,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               <img
                 src="/assets/whatsapp-icon.svg"
                 alt="WhatsApp"
+                loading="lazy"
+                decoding="async"
                 style={{ width: '48px', height: '48px', flexShrink: 0, display: 'block' }}
               />
               <p
@@ -3312,13 +3393,13 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 color: '#f5f5e8',
               }}
             >
-              Hablemos por aquí. Mi equipo de soporte está aquí para ayudarte a que no te pierdas ni
-              un solo detalle.
+              Vamos conversar por aqui. Minha equipe de suporte está pronta para ajudar você a não
+              perder nenhum detalhe.
             </p>
           </div>
           <CtaButton
             nodeId="1:759"
-            label="¡QUIERO UNIRME AHORA!"
+            label="QUERO ENTRAR AGORA!"
             variant="cream-70"
             onClick={onWhatsappClick}
           />
@@ -3357,7 +3438,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <span>{'Copyright © 2025 pauufukuda. '}</span>
-          <span style={{ fontWeight: 700 }}>Todos los derechos reservados.</span>
+          <span style={{ fontWeight: 700 }}>Todos os direitos reservados.</span>
         </p>
 
         <div
@@ -3372,6 +3453,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           <img
             src="/assets/link-icon.svg"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '22.997px', height: '22.997px', flexShrink: 0, display: 'block' }}
           />
           <p
@@ -3400,6 +3483,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             <img
               src="/assets/broud-logo.svg"
               alt="BROUD"
+              loading="lazy"
+              decoding="async"
               style={{
                 position: 'absolute',
                 left: 0,
@@ -3430,8 +3515,10 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         }}
       >
         <img
-          src="/assets/flower-pink-lg.png"
+          src="/assets/flower-pink-lg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -3456,6 +3543,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/heart-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -3479,6 +3568,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/heart-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -3502,6 +3593,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/squiggle-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -3525,6 +3618,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <img
           src="/assets/squiggle-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -3562,8 +3657,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           }}
         >
           <img
-            src="/assets/flower-icon.png"
+            src="/assets/flower-icon.webp"
             alt=""
+            decoding="async"
             style={{
               width: '41.046px',
               height: '41.369px',
@@ -3594,13 +3690,13 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                 textTransform: 'uppercase',
               }}
             >
-              Conviertas tu creatividad y pasión en tu fuente principal de ingresos.
+              Transforme sua criatividade e paixão na sua principal fonte de renda.
             </p>
           </div>
         </div>
         <CtaButton
           nodeId="1:788"
-          label="¡QUIERO UNIRME AHORA!"
+          label="QUERO ENTRAR AGORA!"
           variant="pink-compact"
           onClick={onCtaClick}
         />

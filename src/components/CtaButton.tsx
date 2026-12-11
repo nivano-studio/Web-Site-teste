@@ -88,6 +88,7 @@ export const CtaButton: React.FC<CtaButtonProps> = ({
                   : '/assets/arrow-white.svg'
             }
             alt=""
+            decoding="async"
             style={{
               display: 'block',
               width: isCompact ? '10.018px' : '18.537px',

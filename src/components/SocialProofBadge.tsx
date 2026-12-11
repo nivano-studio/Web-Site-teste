@@ -55,6 +55,7 @@ export const SocialProofBadge: React.FC<SocialProofBadgeProps> = ({ variant, nod
             key={src}
             src={src}
             alt=""
+            decoding="async"
             style={{
               position: 'absolute',
               left: `${offsets[idx]}px`,
@@ -87,7 +88,7 @@ export const SocialProofBadge: React.FC<SocialProofBadgeProps> = ({ variant, nod
             textTransform: 'uppercase',
           }}
         >
-          +1000 creadores
+          +1000 criadores
         </p>
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {stars.map((src, idx) => (
@@ -95,6 +96,7 @@ export const SocialProofBadge: React.FC<SocialProofBadgeProps> = ({ variant, nod
               key={src}
               src={src}
               alt=""
+              decoding="async"
               style={{
                 width: '20.093px',
                 height: '20.093px',

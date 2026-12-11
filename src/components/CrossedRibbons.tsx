@@ -32,7 +32,7 @@ const RibbonTrack: React.FC<{ bgColor: string }> = ({ bgColor }) => (
         flexShrink: 0,
       }}
     >
-      CREADOR DE CONTENIDO EN 30 DÍAS
+      CRIADOR DE CONTEÚDO EM 30 DIAS
     </span>
     {Array.from({ length: REPEATED_COUNT }).map((_, idx) => (
       <div
@@ -45,8 +45,10 @@ const RibbonTrack: React.FC<{ bgColor: string }> = ({ bgColor }) => (
         }}
       >
         <img
-          src="/assets/flower-icon.png"
+          src="/assets/flower-icon.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{
             width: '33.035px',
             height: '33.295px',
@@ -67,7 +69,7 @@ const RibbonTrack: React.FC<{ bgColor: string }> = ({ bgColor }) => (
             flexShrink: 0,
           }}
         >
-          CREADOR DE CONTENIDO EN 30 DÍAS
+          CRIADOR DE CONTEÚDO EM 30 DIAS
         </span>
       </div>
     ))}

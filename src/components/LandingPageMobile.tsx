@@ -36,103 +36,103 @@ const MOBILE_MONETIZE_CARDS = [
     nodeId: '1:887',
     width: 376,
     height: 230,
-    title: 'Creador UGC',
+    title: 'Criador UGC',
     titleLineHeight: 1.2,
     contentGap: 20,
     innerWidth: 316,
     headerHeight: 48,
     iconTop: 0,
-    lines: ['Trabaja con marcas creando contenido sin necesidad de ser influencer.'],
+    lines: ['Trabalhe com marcas criando conteúdo sem precisar ser influenciador.'],
   },
   {
     id: 'infoproductos',
     nodeId: '1:894',
     width: 378,
     height: 230,
-    title: 'Infoproductos',
+    title: 'Infoprodutos',
     titleLineHeight: 1.2,
     contentGap: 20,
     innerWidth: 318,
     headerHeight: 48,
     iconTop: 0,
-    lines: ['Crea y vende cursos, ebooks o programas digitales.'],
+    lines: ['Crie e venda cursos, e-books ou programas digitais.'],
   },
   {
     id: 'productos-digitales',
     nodeId: '1:901',
     width: 376,
     height: 230,
-    title: 'Productos digitales',
+    title: 'Produtos digitais',
     titleLineHeight: 1.05,
     contentGap: 20,
     innerWidth: 316,
     headerHeight: 48,
     iconTop: 0,
-    lines: ['Diseña templates, recursos o packs que otros puedan comprar.'],
+    lines: ['Crie templates, recursos ou packs que outras pessoas possam comprar.'],
   },
   {
     id: 'membresias',
     nodeId: '1:908',
     width: 376,
     height: 230,
-    title: 'Membresías y suscripciones',
+    title: 'Comunidades e assinaturas',
     titleLineHeight: 1.05,
     contentGap: 20,
     innerWidth: 316,
     headerHeight: 58,
     iconTop: 5,
-    lines: ['Genera ingresos recurrentes con una comunidad exclusiva.'],
+    lines: ['Gere renda recorrente com uma comunidade exclusiva.'],
   },
   {
     id: 'asesorias',
     nodeId: '1:915',
     width: 378,
     height: 230,
-    title: 'Asesorías 1 a 1',
+    title: 'Mentorias 1 a 1',
     titleLineHeight: 1.2,
     contentGap: 20,
     innerWidth: 318,
     headerHeight: 48,
     iconTop: 0,
-    lines: ['Cobra por ayudar a otros a lograr lo que tú ya dominas.'],
+    lines: ['Cobre para ajudar outras pessoas a alcançar o que você já domina.'],
   },
   {
     id: 'strategist',
     nodeId: '1:922',
     width: 376,
     height: 230,
-    title: 'Content Strategist',
+    title: 'Estrategista de Conteúdo',
     titleLineHeight: 1.05,
     contentGap: 20,
     innerWidth: 316,
     headerHeight: 48,
     iconTop: 0,
-    lines: ['Ayuda a marcas y negocios a estructurar su contenido de forma efectiva.'],
+    lines: ['Ajude marcas e negócios a estruturar conteúdo de forma eficaz.'],
   },
   {
     id: 'youtube-tiktok',
     nodeId: '1:929',
     width: 376,
     height: 260,
-    title: 'Monetización en YouTube y TikTok shop',
+    title: 'Monetização no YouTube e TikTok Shop',
     titleLineHeight: 1.2,
     contentGap: 20,
     innerWidth: 316,
     headerHeight: 102,
     iconTop: 27,
-    lines: ['Gana dinero con visualizaciones ', 'y contenido evergreen.'],
+    lines: ['Ganhe dinheiro com visualizações ', 'e conteúdo atemporal.'],
   },
 ];
 
 const MOBILE_BONUS_CARDS = [
   {
     nodeId: '1:949',
-    text: 'Clase en vivo de Mentalidad y creencias limitantes',
+    text: 'Aula ao vivo de Mentalidade e crenças limitantes',
     bannerLeft: '50%',
     bannerTop: 239,
     bannerWidth: 352,
     hasPhonesLayer: true,
-    photoSrc: '/assets/hero-1.png',
+    photoSrc: '/assets/hero-1.webp',
     photoLeft: -409,
     photoTop: -1,
     photoWidth: 920.571,
@@ -141,11 +141,11 @@ const MOBILE_BONUS_CARDS = [
   },
   {
     nodeId: '1:958',
-    text: 'Sesiones en vivo de corrección y feedback con Pau.',
+    text: 'Sessões ao vivo de análise e feedback com a Pau.',
     bannerLeft: 'calc(50% - 0.17px)',
     bannerTop: 239,
     bannerWidth: 351,
-    photoSrc: '/assets/hero-3.png',
+    photoSrc: '/assets/hero-3.webp',
     photoLeft: -218.67,
     photoTop: -1,
     photoWidth: 920.571,
@@ -154,11 +154,11 @@ const MOBILE_BONUS_CARDS = [
   },
   {
     nodeId: '1:966',
-    text: 'Acceso garantizado a futuras actualizaciones del programa.',
+    text: 'Acesso garantido a futuras atualizações do programa.',
     bannerLeft: 'calc(50% - 0.33px)',
     bannerTop: 239,
     bannerWidth: 352,
-    photoSrc: '/assets/hero-1.png',
+    photoSrc: '/assets/hero-1.webp',
     photoLeft: -409.33,
     photoTop: -1,
     photoWidth: 920.571,
@@ -167,12 +167,12 @@ const MOBILE_BONUS_CARDS = [
   },
   {
     nodeId: '1:975',
-    text: '+18 Plantillas prácticas para que apliques lo aprendido.',
+    text: '+18 Templates práticos para você aplicar o que aprendeu.',
     bannerLeft: '50%',
     bannerTop: 240,
     bannerWidth: 352,
     textWidth: 238,
-    photoSrc: '/assets/hero-1.png',
+    photoSrc: '/assets/hero-1.webp',
     photoLeft: -541,
     photoTop: -1,
     photoWidth: 1079.986,
@@ -181,11 +181,11 @@ const MOBILE_BONUS_CARDS = [
   },
   {
     nodeId: '1:983',
-    text: 'Clase especial de Marca Personal con invitada especial.',
+    text: 'Aula especial de Marca Pessoal com convidada especial.',
     bannerLeft: '50%',
     bannerTop: 240,
     bannerWidth: 352,
-    photoSrc: '/assets/hero-2.png',
+    photoSrc: '/assets/hero-2.webp',
     photoLeft: -161,
     photoTop: -1,
     photoWidth: 1079.986,
@@ -239,7 +239,7 @@ const MOBILE_STACK_ROWS = STACK_ROWS.map((row, idx) => ({
     '1:1320',
     '1:1325',
   ][idx],
-  valueSeparator: idx === 7 ? ' -Valorado en $197' : idx === 10 ? '' : ` - ${row.valueLabel}`,
+  valueSeparator: idx === 7 ? ' - Avaliado em $197' : idx === 10 ? '' : ` - ${row.valueLabel}`,
 }));
 
 const MOBILE_FAQ_NODE_IDS = [
@@ -334,8 +334,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         }}
       >
         <img
-          src="/assets/hero-1.png"
-          alt="Paula Fukuda Hero"
+          src="/assets/hero-1.webp"
+          alt="Paula Fukuda"
+          fetchPriority="high"
+          decoding="async"
           style={{
             position: 'absolute',
             inset: 0,
@@ -390,8 +392,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               textTransform: 'uppercase',
             }}
           >
-            <p>{'ÚNETE A "CREADOR DE CONTENIDO EN 30 DÍAS"\u00a0'}</p>
-            <p style={{ color: '#f1eabb' }}>TRANSFORMA TU PASIÓN EN UN NEGOCIO RENTABLE</p>
+            <p>{'ENTRE NO "CRIADOR DE CONTEÚDO EM 30 DIAS"\u00a0'}</p>
+            <p style={{ color: '#f1eabb' }}>TRANSFORME SUA PAIXÃO EM UM NEGÓCIO RENTÁVEL</p>
           </div>
           <p
             data-node-id="1:797"
@@ -404,11 +406,11 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             }}
           >
             <span>
-              Aprende a crear contenido estratégico, hacer crecer tu audiencia y generar un
-              ecosistema digital sostenible
+              Aprenda a criar conteúdo estratégico, fazer sua audiência crescer e gerar um
+              ecossistema digital sustentável
             </span>
             <span style={{ fontWeight: 700 }}>
-              , incluso si nunca has grabado un solo video en tu vida.
+              , mesmo que nunca tenha gravado um único vídeo na vida.
             </span>
             <span>{' 🎥✨'}</span>
           </p>
@@ -416,7 +418,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
 
         <CtaButton
           nodeId="1:798"
-          label="¡QUIERO UNIRME AHORA!"
+          label="QUERO ENTRAR AGORA!"
           variant="pink-70"
           onClick={onCtaClick}
         />
@@ -461,6 +463,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <img
           src="/assets/money-briefcase.svg"
           alt=""
+          decoding="async"
           style={{ width: '46px', height: '46px', flexShrink: 0, display: 'block' }}
         />
         <p
@@ -476,8 +479,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          <span style={{ color: '#f5f5e8' }}>Conviertas tu creatividad y pasión</span>{' '}
-          <span>en tu fuente principal de ingresos.</span>
+          <span style={{ color: '#f5f5e8' }}>Transforme sua criatividade e paixão</span>{' '}
+          <span>na sua principal fonte de renda.</span>
         </p>
       </div>
 
@@ -511,6 +514,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           <img
             src="/assets/mobile-curve-frame13.svg"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ display: 'block', width: '1387.29px', height: '1418px' }}
           />
         </div>
@@ -542,13 +547,13 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               textAlign: 'center',
             }}
           >
-            <span>{'Si le diste check a al menos una de estas, '}</span>
-            <span style={{ fontWeight: 700 }}>{'"Creador de Contenido en 30 Días"'}</span>
-            <span>{' es el programa que necesitas. '}</span>
+            <span>{'Se deu check em pelo menos uma dessas, '}</span>
+            <span style={{ fontWeight: 700 }}>{'"Criador de Conteúdo em 30 Dias"'}</span>
+            <span>{' é o programa que você precisa. '}</span>
           </p>
           <CtaButton
             nodeId="1:838"
-            label="¡QUIERO UNIRME AHORA!"
+            label="QUERO ENTRAR AGORA!"
             variant="pink-70"
             onClick={onCtaClick}
           />
@@ -568,8 +573,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <img
-            src="/assets/sunburst-yellow.png"
+            src="/assets/sunburst-yellow.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -593,7 +600,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <span>{'ESTE PROGRAMA '}</span>
-          <span style={{ color: '#de9aa5' }}>ES PARA TI SI…</span>
+          <span style={{ color: '#de9aa5' }}>É PARA VOCÊ SE…</span>
         </p>
 
         {/* Pink Squiggle Flipped (1:844) */}
@@ -614,6 +621,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           <img
             src="/assets/squiggle-pink.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -669,6 +678,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               <img
                 src="/assets/tick-white-36.svg"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{ width: '36px', height: '36px', flexShrink: 0, display: 'block' }}
               />
             </div>
@@ -719,8 +730,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          <span>{'CREAR CONTENIDO VA MUCHO MÁS ALLÁ '}</span>
-          <span style={{ color: '#f1eabb' }}>QUE SOLO GRABAR VIDEOS</span>
+          <span>{'CRIAR CONTEÚDO VAI MUITO ALÉM '}</span>
+          <span style={{ color: '#f1eabb' }}>DE APENAS GRAVAR VÍDEOS</span>
         </p>
 
         <div
@@ -734,8 +745,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <p style={{ fontSize: '20px', lineHeight: 1.2 }}>
-            Si alguna vez has pensado que crear contenido es solo bailar en TikTok o hacer trends,
-            déjame decirte que has estado viendo solo la punta del iceberg.
+            Se você já pensou que criar conteúdo é só dançar no TikTok ou fazer trends, deixe-me
+            dizer que você estava vendo apenas a ponta do iceberg.
           </p>
           <p style={{ fontSize: '20px', lineHeight: 1.2, height: '24px' }}>{'\u200b'}</p>
           <p
@@ -748,12 +759,12 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               textTransform: 'uppercase',
             }}
           >
-            El contenido es el nuevo negocio digital.
+            O conteúdo é o novo negócio digital.
           </p>
           <p style={{ fontSize: '20px', lineHeight: 1.2, height: '24px' }}>{'\u200b'}</p>
           <p style={{ fontWeight: 700, fontSize: '20px', lineHeight: 1.2 }}>
-            Y aprender esta habilidad te puede abrir puertas a oportunidades que quizás ni
-            imaginabas:
+            E aprender essa habilidade pode abrir portas para oportunidades que você talvez nem
+            imaginava:
           </p>
         </div>
       </div>
@@ -773,8 +784,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         }}
       >
         <img
-          src="/assets/hero-3.png"
+          src="/assets/hero-3.webp"
           alt="Paula Fukuda com microfone"
+          loading="lazy"
+          decoding="async"
           style={{
             position: 'absolute',
             inset: 0,
@@ -806,6 +819,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <img
           src="/assets/heart-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -829,6 +844,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <img
           src="/assets/heart-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -874,6 +891,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             <img
               src="/assets/mobile-curve-monetize.svg"
               alt=""
+              loading="lazy"
+              decoding="async"
               style={{
                 width: '1100.18px',
                 height: '1146.43px',
@@ -937,6 +956,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                     <img
                       src="/assets/check-box-monetize.svg"
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         width: '48px',
                         height: '48px',
@@ -1006,12 +1027,12 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               textAlign: 'center',
             }}
           >
-            <span>{'Conviertas tu creatividad y pasión '}</span>
-            <span style={{ fontWeight: 700 }}>en tu fuente principal de ingresos.</span>
+            <span>{'Transforme sua criatividade e paixão '}</span>
+            <span style={{ fontWeight: 700 }}>na sua principal fonte de renda.</span>
           </p>
           <CtaButton
             nodeId="1:938"
-            label="¡QUIERO UNIRME AHORA!"
+            label="QUERO ENTRAR AGORA!"
             variant="pink-70"
             onClick={onCtaClick}
           />
@@ -1031,8 +1052,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <img
-            src="/assets/sunburst-yellow.png"
+            src="/assets/sunburst-yellow.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -1056,8 +1079,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <span>{'7 Formas de '}</span>
-          <span style={{ color: '#de9aa5' }}>{'monetizar como creador '}</span>
-          <span>de contenido</span>
+          <span style={{ color: '#de9aa5' }}>{'monetizar como criador '}</span>
+          <span>de conteúdo</span>
         </p>
       </section>
 
@@ -1096,9 +1119,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <p>
-            <span style={{ color: '#de9aa5' }}>BONOS EXCLUSIVOS</span>{' '}
+            <span style={{ color: '#de9aa5' }}>BÔNUS EXCLUSIVOS</span>{' '}
           </p>
-          <p>(SOLO POR TIEMPO LIMITADO)</p>
+          <p>(APENAS POR TEMPO LIMITADO)</p>
         </div>
 
         {/* 5 Stacked Bonus Cards (1:947) */}
@@ -1144,8 +1167,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                   }}
                 >
                   <img
-                    src="/assets/phones-mockup.png"
+                    src="/assets/phones-mockup.webp"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       position: 'absolute',
                       inset: 0,
@@ -1171,6 +1196,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                 <img
                   src={card.photoSrc}
                   alt={card.text}
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     position: 'absolute',
                     inset: 0,
@@ -1296,7 +1323,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               >
                 <img
                   src={item.icon}
-                  alt={`Reproducir ${item.label}`}
+                  alt={`Reproduzir ${item.label}`}
+                  loading="lazy"
+                  decoding="async"
                   className="lp-play-icon"
                   style={{
                     position: 'absolute',
@@ -1315,7 +1344,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* CTA Button inside 1:945 (1:1048) */}
         <CtaButton
           nodeId="1:1048"
-          label="¡QUIERO ACCEDER AHORA!"
+          label="QUERO ACESSAR AGORA!"
           variant="pink-75"
           onClick={onCtaClick}
           style={{
@@ -1372,10 +1401,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             }}
           >
             <span>
-              {'"Creador de Contenido en 30 Días" no es solo un curso, es el primer paso para '}
+              {'"Criador de Conteúdo em 30 Dias" não é só um curso, é o primeiro passo para '}
             </span>
             <span style={{ color: '#f1eabb' }}>
-              que conviertas tu creatividad y pasión en tu fuente principal de ingresos.
+              você transformar sua criatividade e paixão na sua principal fonte de renda.
             </span>
           </p>
           <p
@@ -1387,16 +1416,16 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               lineHeight: 1.2,
             }}
           >
-            <span>Este programa intensivo está diseñado para que</span>
+            <span>Este programa intensivo foi criado para que</span>
             <span style={{ fontWeight: 700 }}>
-              {' en 5 semanas logres estructurar, crear y monetizar contenido de manera estratégica.'}
+              {' em 5 semanas você consiga estruturar, criar e monetizar conteúdo de forma estratégica.'}
             </span>
           </p>
         </div>
 
         <CtaButton
           nodeId="1:1109"
-          label="¡ÚNETE Y EMPIEZA TU TRANSFORMACIÓN!"
+          label="ENTRE E COMECE SUA TRANSFORMAÇÃO!"
           variant="pink-75"
           onClick={onCtaClick}
           fullWidthMobile
@@ -1426,8 +1455,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           pointerEvents: 'none',
         }}
       >
-        <span>{'Mira lo que dicen algunos '}</span>
-        <span style={{ color: '#de9aa5' }}>alumnos de mi comunidad</span>
+        <span>{'Veja o que dizem alguns '}</span>
+        <span style={{ color: '#de9aa5' }}>alunos da minha comunidade</span>
       </p>
 
       {/* Layer 15 (1:1113) — Yellow Squiggle above Hero3 */}
@@ -1448,11 +1477,13 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <img
           src="/assets/squiggle-yellow.png"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
 
-      {/* Layer 16 (1:1114) — 123HERO 2 */}
+      {/* Layer 16 (1:1114) */}
       <div
         data-node-id="1:1114"
         data-name="123HERO 2"
@@ -1467,8 +1498,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         }}
       >
         <img
-          src="/assets/hero-2.png"
-          alt="Paula Fukuda Hero 2"
+          src="/assets/hero-2.webp"
+          alt="Paula Fukuda"
+          loading="lazy"
+          decoding="async"
           style={{
             position: 'absolute',
             inset: 0,
@@ -1559,6 +1592,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                             : '/assets/module-arrow-closed.svg'
                       }
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       style={{
                         width: '38.4px',
                         height: '38.146px',
@@ -1655,6 +1690,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                 <img
                   src="/assets/arrow-olive-box.svg"
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '48px', height: '48px', flexShrink: 0, display: 'block' }}
                 />
                 <p
@@ -1686,7 +1723,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           >
             <CtaButton
               nodeId="1:1233"
-              label="¡QUIERO UNIRME AHORA!"
+              label="QUERO ENTRAR AGORA!"
               variant="pink-70"
               onClick={onCtaClick}
               style={{ width: '380px' }}
@@ -1791,9 +1828,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <span style={{ color: '#f1eabb' }}>
-            ESTO ES TODO LO QUE TE LLEVAS SI INGRESAS HOY MISMO
+            ISSO É TUDO O QUE VOCÊ LEVA SE ENTRAR HOJE MESMO
           </span>
-          <span>{' A "CREADOR DE CONTENIDO EN 30 DÍAS"'}</span>
+          <span>{' NO "CRIADOR DE CONTEÚDO EM 30 DIAS"'}</span>
         </p>
 
         {/* Cream Value Stack Card (1:1272) */}
@@ -1851,6 +1888,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                     <img
                       src="/assets/arrow-olive-sm.svg"
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       style={{ width: '38px', height: '38px', flexShrink: 0, display: 'block' }}
                     />
                   ) : (
@@ -1944,6 +1983,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                   <img
                     src="/assets/strike-pink.svg"
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       position: 'absolute',
                       inset: '-7.42% -0.16%',
@@ -1985,14 +2026,14 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                 textTransform: 'uppercase',
               }}
             >
-              Tu inversión en Creador de Contenido en 30 días SOLO POR HOY
+              Seu investimento no Criador de Conteúdo em 30 Dias SOMENTE HOJE
             </p>
             <p
               data-node-id="1:1339"
               data-reveal="price"
               style={{
                 ...revealDelay(140),
-                width: '818px',
+                width: '100%',
                 fontFamily: 'var(--font-display)',
                 fontWeight: 700,
                 fontSize: '90px',
@@ -2006,7 +2047,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             </p>
             <CtaButton
               nodeId="1:1340"
-              label="¡QUIERO ACCEDER AHORA!"
+              label="QUERO ACESSAR AGORA!"
               variant="pink-75"
               onClick={onCtaClick}
             />
@@ -2043,6 +2084,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               <img
                 src="/assets/danger-triangle.svg"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{ width: '21px', height: '21px', flexShrink: 0, display: 'block' }}
               />
               <p
@@ -2056,7 +2099,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                   color: '#4f4235',
                 }}
               >
-                {'IMPORTANTE:\u00a0Las clases pre grabadas se irán liberando de manera progresiva'}
+                {'IMPORTANTE:\u00a0As aulas gravadas serão liberadas de forma progressiva'}
               </p>
             </div>
           </div>
@@ -2095,6 +2138,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           <img
             src="/assets/mobile-faq-bg-curve.svg"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ display: 'block', width: '1817.33px', height: '1838.92px' }}
           />
         </div>
@@ -2115,8 +2160,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <img
-            src="/assets/sunburst-yellow.png"
+            src="/assets/sunburst-yellow.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -2183,6 +2230,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                   <img
                     src="/assets/whatsapp-icon.svg"
                     alt="WhatsApp"
+                    loading="lazy"
+                    decoding="async"
                     style={{ width: '48px', height: '48px', flexShrink: 0, display: 'block' }}
                   />
                   <p
@@ -2212,13 +2261,13 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                   }}
                 >
                   {
-                    'Hablemos por aquí. Mi equipo de soporte está aquí\u00a0para ayudarte a que no te pierdas ni un solo detalle.'
+                    'Vamos conversar por aqui. Minha equipe de suporte está pronta\u00a0para ajudar você a não perder nenhum detalhe.'
                   }
                 </p>
               </div>
               <CtaButton
                 nodeId="1:1364"
-                label="¡QUIERO UNIRME AHORA!"
+                label="QUERO ENTRAR AGORA!"
                 variant="cream-70"
                 onClick={onWhatsappClick}
               />
@@ -2246,8 +2295,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          <p>{'PREGUNTAS '}</p>
-          <p style={{ color: '#de9aa5' }}>Y RESPUESTAS</p>
+          <p>{'PERGUNTAS '}</p>
+          <p style={{ color: '#de9aa5' }}>E RESPOSTAS</p>
         </div>
 
         {/* Pink Squiggle ONDINHAS (1:1368) */}
@@ -2267,6 +2316,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           <img
             src="/assets/squiggle-pink.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -2345,6 +2396,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                       <img
                         src={isOpen ? '/assets/faq-arrow-open.svg' : '/assets/faq-arrow-closed.svg'}
                         alt=""
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           width: '38.4px',
                           height: '38.146px',
@@ -2407,7 +2460,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             }}
           >
             <p>{'Copyright © 2025 pauufukuda. '}</p>
-            <p style={{ fontWeight: 700 }}>Todos los derechos reservados.</p>
+            <p style={{ fontWeight: 700 }}>Todos os direitos reservados.</p>
           </div>
           <div
             data-node-id="1:1435"
@@ -2421,6 +2474,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             <img
               src="/assets/link-icon.svg"
               alt=""
+              loading="lazy"
+              decoding="async"
               style={{ width: '22.997px', height: '22.997px', flexShrink: 0, display: 'block' }}
             />
             <p
@@ -2439,6 +2494,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             <img
               src="/assets/broud-logo.svg"
               alt="BROUD"
+              loading="lazy"
+              decoding="async"
               style={{ width: '83.785px', height: '12.374px', flexShrink: 0, display: 'block' }}
             />
           </div>
@@ -2499,6 +2556,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               <img
                 src="/assets/mobile-mentor-curve-1.svg"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: '596.728px',
                   height: '621.817px',
@@ -2524,6 +2583,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               <img
                 src="/assets/mobile-mentor-curve-2.svg"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: '362.955px',
                   height: '378.215px',
@@ -2548,8 +2609,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               }}
             >
               <img
-                src="/assets/mentor-shadow.png"
+                src="/assets/mentor-shadow.webp"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{
                   position: 'absolute',
                   inset: 0,
@@ -2576,8 +2639,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               }}
             >
               <img
-                src="/assets/phones-mockup.png"
+                src="/assets/phones-mockup.webp"
                 alt=""
+                loading="lazy"
+                decoding="async"
                 style={{
                   position: 'absolute',
                   inset: 0,
@@ -2604,8 +2669,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               }}
             >
               <img
-                src="/assets/mentor-pau.png"
+                src="/assets/mentor-pau.webp"
                 alt="Paula Fukuda"
+                loading="lazy"
+                decoding="async"
                 style={{
                   position: 'absolute',
                   inset: 0,
@@ -2665,6 +2732,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                 <img
                   src="/assets/mentor-avatar.png"
                   alt="Paula Fukuda"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     position: 'absolute',
                     left: '0px',
@@ -2731,6 +2800,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               <img
                 src="/assets/instagram-icon.svg"
                 alt="Instagram"
+                loading="lazy"
+                decoding="async"
                 style={{ width: '19.153px', height: '19.153px', flexShrink: 0, display: 'block' }}
               />
             </div>
@@ -2765,8 +2836,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               textTransform: 'uppercase',
             }}
           >
-            <p>{'TU MENTORA '}</p>
-            <p>EN ESTE CAMINO</p>
+            <p>{'SUA MENTORA '}</p>
+            <p>NESTA JORNADA</p>
           </div>
 
           <div
@@ -2788,32 +2859,32 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                 textTransform: 'uppercase',
               }}
             >
-              Hola! Soy Pau!
+              Olá! Eu sou a Pau!
             </p>
             <p style={{ fontSize: '20px' }}>
               <span style={{ lineHeight: 1.8 }}>
-                {'Soy experta en estrategias orgánicas de redes sociales y '}
+                {'Sou especialista em estratégias orgânicas de redes sociais e '}
               </span>
               <span style={{ lineHeight: 1.2 }}>
-                creación de contenido. He facturado más de 1 millón de dólares utilizando solo el
-                poder del contenido auténtico en plataformas como Instagram y TikTok.
+                criação de conteúdo. Já faturei mais de 1 milhão de dólares usando apenas o poder
+                do conteúdo autêntico em plataformas como Instagram e TikTok.
               </span>
             </p>
             <p style={{ fontSize: '20px', lineHeight: 1.2, height: '24px' }}>{'\u200b'}</p>
             <p style={{ fontSize: '20px', lineHeight: 1.2 }}>
-              te compartiré todos mis secretos de las redes sociales que me han permitido vivir de
-              esto hace casi 5 años, tanto si quieres destacar en tu marca personal, trabajar como
-              estratega de contenido o vivir creando contenido como UGC colaborando con marcas.
+              Vou compartilhar com você todos os meus segredos das redes sociais que me permitem
+              viver disso há quase 5 anos, seja para se destacar com sua marca pessoal, trabalhar
+              como estrategista de conteúdo ou viver criando conteúdo UGC em parceria com marcas.
             </p>
             <p style={{ fontSize: '20px', lineHeight: 1.2, height: '24px' }}>{'\u200b'}</p>
             <p style={{ fontWeight: 700, fontSize: '20px', lineHeight: 1.2 }}>
-              ¡Es momento de crear tu negocio digital!
+              É hora de criar seu negócio digital!
             </p>
           </div>
 
           <CtaButton
             nodeId="1:1522"
-            label="¡QUIERO ACCEDER AHORA!"
+            label="QUERO ACESSAR AGORA!"
             variant="pink-70"
             onClick={onCtaClick}
             style={{ width: '379px' }}
@@ -2826,6 +2897,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           data-reveal="fade"
           src="/assets/ig-ui-bar.svg"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{
             ...revealDelay(160),
             position: 'absolute',
@@ -2856,8 +2929,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         }}
       >
         <img
-          src="/assets/flower-pink-lg.png"
+          src="/assets/flower-pink-lg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -2879,8 +2954,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         }}
       >
         <img
-          src="/assets/flower-pink-lg.png"
+          src="/assets/flower-pink-lg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </div>
@@ -2910,6 +2987,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           <img
             src="/assets/squiggle-yellow.png"
             alt=""
+            loading="lazy"
+            decoding="async"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
           />
         </div>
@@ -2933,8 +3012,8 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          <p>{'CONTENIDO '}</p>
-          <p style={{ color: '#f1eabb' }}>DEL PROGRAMA</p>
+          <p>{'CONTEÚDO '}</p>
+          <p style={{ color: '#f1eabb' }}>DO PROGRAMA</p>
         </div>
       </div>
 
@@ -2969,8 +3048,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           }}
         >
           <img
-            src="/assets/flower-icon.png"
+            src="/assets/flower-icon.webp"
             alt=""
+            decoding="async"
             style={{
               width: '29.997px',
               height: '30.233px',
@@ -2991,13 +3071,13 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               textTransform: 'uppercase',
             }}
           >
-            transforma tu pasión en un negocio rentable
+            transforme sua paixão em um negócio rentável
           </p>
         </div>
 
         <CtaButton
           nodeId="1:1551"
-          label="¡QUIERO UNIRME AHORA!"
+          label="QUERO ENTRAR AGORA!"
           variant="pink-compact"
           onClick={onCtaClick}
         />

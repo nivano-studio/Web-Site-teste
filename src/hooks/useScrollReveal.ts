@@ -10,43 +10,70 @@ export function useScrollReveal(
     const container = containerRef.current;
     if (!container) return;
 
-    const elements = Array.from(container.querySelectorAll<HTMLElement>(REVEAL_SELECTOR));
-    if (elements.length === 0) return;
+    const pending = Array.from(container.querySelectorAll<HTMLElement>(REVEAL_SELECTOR)).filter(
+      (el) => !el.classList.contains('is-revealed'),
+    );
+    if (pending.length === 0) return;
 
     const reducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reducedMotion || typeof IntersectionObserver === 'undefined') {
-      elements.forEach((el) => el.classList.add('is-revealed'));
+      pending.forEach((el) => el.classList.add('is-revealed'));
       return;
     }
 
+    const pendingSet = new Set<HTMLElement>(pending);
+    let observer: IntersectionObserver | null = null;
+    let rafId: number | null = null;
+    let initRaf1 = 0;
+    let initRaf2: number | null = null;
+    let listenersAttached = false;
+
+    const detachListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+
     const markVisible = (el: HTMLElement) => {
+      if (!pendingSet.has(el)) return;
       el.classList.add('is-revealed');
+      pendingSet.delete(el);
+      observer?.unobserve(el);
+      if (pendingSet.size === 0) {
+        observer?.disconnect();
+        detachListeners();
+      }
     };
 
     const sweepViewport = () => {
+      if (pendingSet.size === 0) return;
       const vh = window.innerHeight || 900;
       const thresholdY = vh * 0.96;
-      elements.forEach((el) => {
-        if (el.classList.contains('is-revealed')) return;
+      Array.from(pendingSet).forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top <= thresholdY && rect.bottom >= -200) {
-          markVisible(el);
-        } else if (rect.top < 0) {
-          // Ensure elements above current scroll position are never hidden after fast jumps or mid-page reloads
+        if ((rect.top <= thresholdY && rect.bottom >= -200) || rect.top < 0) {
           markVisible(el);
         }
       });
     };
 
-    const observer = new IntersectionObserver(
+    function onScrollOrResize() {
+      if (rafId !== null || pendingSet.size === 0) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        sweepViewport();
+      });
+    }
+
+    observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             markVisible(entry.target as HTMLElement);
-            observer.unobserve(entry.target);
           }
         });
       },
@@ -56,38 +83,28 @@ export function useScrollReveal(
       },
     );
 
-    elements.forEach((el) => {
+    pending.forEach((el) => {
       el.classList.add('lp-reveal');
-      observer.observe(el);
+      observer!.observe(el);
     });
 
-    let rafId: number | null = null;
-    const onScrollOrResize = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = null;
-        sweepViewport();
-      });
-    };
-
     // Double rAF allows initial paint at opacity: 0 before triggering staggered Hero entrance
-    let initRaf2: number | null = null;
-    const initRaf1 = window.requestAnimationFrame(() => {
+    initRaf1 = window.requestAnimationFrame(() => {
       initRaf2 = window.requestAnimationFrame(() => {
         sweepViewport();
       });
     });
 
+    listenersAttached = true;
     window.addEventListener('scroll', onScrollOrResize, { passive: true });
     window.addEventListener('resize', onScrollOrResize, { passive: true });
 
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       window.cancelAnimationFrame(initRaf1);
       if (initRaf2 !== null) window.cancelAnimationFrame(initRaf2);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScrollOrResize);
-      window.removeEventListener('resize', onScrollOrResize);
+      detachListeners();
     };
   }, [containerRef, recheckKey]);
 }

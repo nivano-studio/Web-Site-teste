@@ -148,3 +148,71 @@ button {
 .lp-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Scroll reveal animations (GPU-composited individual transforms + opacity) */
+.lp-reveal {
+  opacity: 0;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lp-reveal[data-reveal='up'] {
+  translate: 0 28px;
+}
+
+.lp-reveal[data-reveal='pop'] {
+  translate: 0 22px;
+  scale: 0.94;
+}
+
+.lp-reveal[data-reveal='price'] {
+  translate: 0 18px;
+  scale: 0.86;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lp-reveal[data-reveal='left'] {
+  translate: -38px 0;
+}
+
+.lp-reveal[data-reveal='right'] {
+  translate: 38px 0;
+}
+
+.lp-reveal[data-reveal='accent'] {
+  scale: 0.82;
+  rotate: -12deg;
+}
+
+.lp-reveal[data-reveal='zoom-soft'] {
+  scale: 1.03;
+}
+
+.lp-reveal[data-reveal='fade'] {
+  translate: 0 0;
+}
+
+.lp-reveal.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  rotate: 0deg;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-reveal,
+  .lp-reveal.is-revealed {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    transition: none !important;
+  }
+}

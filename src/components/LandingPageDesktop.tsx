@@ -11,6 +11,10 @@ import {
 import { CrossedRibbons } from './CrossedRibbons';
 import { CtaButton } from './CtaButton';
 import { SocialProofBadge } from './SocialProofBadge';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+
+const revealDelay = (ms: number): React.CSSProperties =>
+  ms > 0 ? ({ '--reveal-delay': `${ms}ms` } as React.CSSProperties) : {};
 
 interface LandingPageDesktopProps {
   openModules: Record<string, boolean>;
@@ -72,6 +76,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
   totalHeightRef.current = totalHeight;
   const floatingOffsetRef = useRef(0);
   const floatingSyncRef = useRef<(() => void) | null>(null);
+
+  useScrollReveal(stageRef, totalHeight);
 
   useEffect(() => {
     const BASE_TOP = 752;
@@ -166,6 +172,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:3"
         data-name="123HERO 1"
+        data-reveal="zoom-soft"
         style={{
           position: 'absolute',
           left: '0px',
@@ -232,6 +239,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:61"
         data-name="1.HERO3 1"
+        data-reveal="zoom-soft"
         style={{
           position: 'absolute',
           left: '34px',
@@ -337,6 +345,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:67"
         data-name="123HERO 2"
+        data-reveal="zoom-soft"
         style={{
           position: 'absolute',
           left: '0px',
@@ -364,7 +373,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 8 (1:68) — PREGUNTAS Y RESPUESTAS Heading */}
       <div
         data-node-id="1:68"
+        data-reveal="left"
         style={{
+          ...revealDelay(60),
           position: 'absolute',
           left: '321px',
           top: `${11826.412 + modDelta}px`,
@@ -402,6 +413,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       >
         <p
           data-node-id="1:70"
+          data-reveal="up"
           style={{
             width: '818px',
             fontFamily: 'var(--font-display)',
@@ -422,7 +434,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
 
         <div
           data-node-id="1:71"
+          data-reveal="pop"
           style={{
+            ...revealDelay(80),
             position: 'relative',
             width: '908px',
             height: '1298px',
@@ -469,11 +483,13 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
                   alignItems: 'flex-start',
                 }}
               >
-                {STACK_ROWS.map((row) => (
+                {STACK_ROWS.map((row, idx) => (
                   <div
                     key={row.id}
                     data-node-id={row.nodeId}
+                    data-reveal="up"
                     style={{
+                      ...revealDelay(Math.min(idx * 40, 360)),
                       width: '818px',
                       display: 'flex',
                       alignItems: 'center',
@@ -549,7 +565,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               {/* TOTAL: $1592 USD with pink strike */}
               <div
                 data-node-id="1:144"
+                data-reveal="pop"
                 style={{
+                  ...revealDelay(160),
                   width: '818px',
                   backgroundColor: '#4f4235',
                   borderRadius: '15px',
@@ -620,7 +638,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             >
               <p
                 data-node-id="1:150"
+                data-reveal="up"
                 style={{
+                  ...revealDelay(90),
                   width: '546px',
                   fontFamily: 'var(--font-display)',
                   fontWeight: 700,
@@ -635,7 +655,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               </p>
               <p
                 data-node-id="1:151"
+                data-reveal="price"
                 style={{
+                  ...revealDelay(200),
                   width: '818px',
                   fontFamily: 'var(--font-display)',
                   fontWeight: 700,
@@ -660,7 +682,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           {/* Bottom Warning Strip */}
           <div
             data-node-id="1:155"
+            data-reveal="fade"
             style={{
+              ...revealDelay(220),
               position: 'absolute',
               left: 0,
               top: '1191px',
@@ -722,6 +746,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         {/* 1:161 — Testimonials Heading */}
         <p
           data-node-id="1:161"
+          data-reveal="up"
           style={{
             position: 'absolute',
             left: '50%',
@@ -744,7 +769,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
 
         {/* 1:162 — CTA */}
         <div
+          data-reveal="pop"
           style={{
+            ...revealDelay(180),
             position: 'absolute',
             left: '755px',
             top: '1844px',
@@ -778,10 +805,12 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               key={item.id}
               type="button"
               data-node-id={item.nodeId}
+              data-reveal="pop"
               className="lp-testimonial-card"
               aria-label={item.label}
               onClick={() => onVideoClick(item.label)}
               style={{
+                ...revealDelay(idx * 65),
                 position: 'relative',
                 width: '235.125px',
                 height: '418px',
@@ -875,6 +904,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             {/* Bonus 1 */}
             <div
               data-node-id="1:227"
+              data-reveal="pop"
               style={{
                 flex: '1 0 0',
                 minWidth: 0,
@@ -975,7 +1005,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             {/* Bonus 2 */}
             <div
               data-node-id="1:235"
+              data-reveal="pop"
               style={{
+                ...revealDelay(110),
                 flex: '1 0 0',
                 minWidth: 0,
                 height: '410px',
@@ -1075,7 +1107,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             {/* Bonus 3 */}
             <div
               data-node-id="1:246"
+              data-reveal="pop"
               style={{
+                ...revealDelay(220),
                 flex: '1 0 0',
                 minWidth: 0,
                 height: '410px',
@@ -1202,7 +1236,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             {/* Bonus 4 */}
             <div
               data-node-id="1:258"
+              data-reveal="pop"
               style={{
+                ...revealDelay(60),
                 flex: '1 0 0',
                 minWidth: 0,
                 height: '410px',
@@ -1302,7 +1338,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             {/* Bonus 5 */}
             <div
               data-node-id="1:266"
+              data-reveal="pop"
               style={{
+                ...revealDelay(170),
                 flex: '1 0 0',
                 minWidth: 0,
                 height: '410px',
@@ -1425,7 +1463,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:330"
         data-name="123Camada 2 4"
+        data-reveal="accent"
         style={{
+          ...revealDelay(100),
           position: 'absolute',
           left: '1349.331px',
           top: `${8915.813 + modDelta}px`,
@@ -1446,7 +1486,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:331"
         data-name="123Camada 6 copiar 1"
+        data-reveal="accent"
         style={{
+          ...revealDelay(180),
           position: 'absolute',
           left: '192px',
           top: `${12204.412 + modDelta}px`,
@@ -1467,6 +1509,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:332"
         data-name="Camada 4 copiar 2 1"
+        data-reveal="fade"
         style={{
           position: 'absolute',
           left: '885px',
@@ -1488,6 +1531,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:333"
         data-name="AssetCurves01"
+        data-reveal="fade"
         style={{
           position: 'absolute',
           left: '379px',
@@ -1508,6 +1552,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 15 (1:334) — Frame 51 (Tu Mentora en Este Camino) */}
       <div
         data-node-id="1:334"
+        data-reveal="pop"
         style={{
           position: 'absolute',
           left: '321px',
@@ -1632,7 +1677,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               {/* Phones Mockup */}
               <div
                 data-node-id="1:341"
+                data-reveal="up"
                 style={{
+                  ...revealDelay(80),
                   position: 'absolute',
                   left: '277.88px',
                   top: '502px',
@@ -1651,7 +1698,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               {/* Mentor Portrait */}
               <div
                 data-node-id="1:342"
+                data-reveal="up"
                 style={{
+                  ...revealDelay(160),
                   position: 'absolute',
                   left: '286.72px',
                   top: '512.45px',
@@ -1674,7 +1723,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               target="_blank"
               rel="noreferrer"
               data-node-id="1:343"
+              data-reveal="pop"
               style={{
+                ...revealDelay(260),
                 position: 'absolute',
                 left: '580px',
                 top: '1078px',
@@ -1814,7 +1865,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           >
             <div
               data-node-id="1:355"
+              data-reveal="left"
               style={{
+                ...revealDelay(80),
                 width: '389px',
                 fontFamily: 'var(--font-display)',
                 fontWeight: 700,
@@ -1830,7 +1883,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
 
             <div
               data-node-id="1:356"
+              data-reveal="up"
               style={{
+                ...revealDelay(160),
                 width: '460px',
                 fontFamily: 'var(--font-sans)',
                 color: '#4f4235',
@@ -1883,7 +1938,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
 
           <div
             data-node-id="1:360"
-            style={{ width: '334px', height: '22.972px', flexShrink: 0 }}
+            data-reveal="fade"
+            style={{ ...revealDelay(260), width: '334px', height: '22.972px', flexShrink: 0 }}
           >
             <img
               src="/assets/ig-ui-bar.svg"
@@ -1897,6 +1953,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 16 (1:373) — CONTENIDO DEL PROGRAMA Heading */}
       <div
         data-node-id="1:373"
+        data-reveal="left"
         style={{
           position: 'absolute',
           left: '321px',
@@ -1961,6 +2018,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <div
           data-node-id="1:376"
           data-name="123Camada 6 copiar 2"
+          data-reveal="accent"
           style={{
             position: 'absolute',
             left: '66.48%',
@@ -1981,7 +2039,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 18 (1:377) — 7 Formas de monetizar Heading */}
       <p
         data-node-id="1:377"
+        data-reveal="up"
         style={{
+          ...revealDelay(60),
           position: 'absolute',
           left: '654px',
           top: '2355px',
@@ -2020,6 +2080,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       >
         <p
           data-node-id="1:379"
+          data-reveal="left"
           style={{
             width: '408px',
             fontFamily: 'var(--font-display)',
@@ -2036,7 +2097,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
 
         <div
           data-node-id="1:380"
+          data-reveal="right"
           style={{
+            ...revealDelay(100),
             width: '440px',
             fontFamily: 'var(--font-sans)',
             fontSize: '20px',
@@ -2071,7 +2134,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 20 (1:381) — Frame 22 */}
       <div
         data-node-id="1:381"
+        data-reveal="up"
         style={{
+          ...revealDelay(160),
           position: 'absolute',
           left: '1191px',
           top: '3022px',
@@ -2151,7 +2216,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         {/* Left Bottom Copy + CTA */}
         <div
           data-node-id="1:388"
+          data-reveal="up"
           style={{
+            ...revealDelay(140),
             position: 'absolute',
             left: '66px',
             top: '473px',
@@ -2188,6 +2255,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <div
           data-node-id="1:393"
           data-name="123Camada 6 copiar 2"
+          data-reveal="accent"
           style={{
             position: 'absolute',
             left: '-139px',
@@ -2207,7 +2275,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         {/* Heading (1:394) */}
         <p
           data-node-id="1:394"
+          data-reveal="left"
           style={{
+            ...revealDelay(60),
             position: 'absolute',
             left: '66px',
             top: '86px',
@@ -2227,7 +2297,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         {/* Checklist Yellow Box (1:395) */}
         <div
           data-node-id="1:395"
+          data-reveal="pop"
           style={{
+            ...revealDelay(90),
             position: 'absolute',
             left: '573px',
             top: '64px',
@@ -2243,11 +2315,13 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             alignItems: 'flex-start',
           }}
         >
-          {CHECKLIST_ITEMS.map((item) => (
+          {CHECKLIST_ITEMS.map((item, idx) => (
             <div
               key={item.nodeId}
               data-node-id={item.nodeId}
+              data-reveal="up"
               style={{
+                ...revealDelay(140 + idx * 65),
                 width: '100%',
                 display: 'flex',
                 alignItems: 'center',
@@ -2292,7 +2366,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         {/* Pink Squiggle Bottom Right (1:426) */}
         <div
           data-node-id="1:426"
+          data-reveal="fade"
           style={{
+            ...revealDelay(260),
             position: 'absolute',
             left: '1064px',
             top: '680px',
@@ -2315,7 +2391,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
         <div
           key={card.id}
           data-node-id={card.nodeId}
+          data-reveal="pop"
           style={{
+            ...revealDelay(idx * 75),
             position: 'absolute',
             left: `${card.x}px`,
             top: `${card.y}px`,
@@ -2444,7 +2522,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 29 (1:476) — Frame 1171275535 (Program Summary Card) */}
       <div
         data-node-id="1:476"
+        data-reveal="pop"
         style={{
+          ...revealDelay(90),
           position: 'absolute',
           left: '321px',
           top: '4552px',
@@ -2492,11 +2572,13 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
               gap: '15px',
             }}
           >
-            {SUMMARY_FEATURES.map((feat) => (
+            {SUMMARY_FEATURES.map((feat, idx) => (
               <div
                 key={feat.nodeId}
                 data-node-id={feat.nodeId}
+                data-reveal="up"
                 style={{
+                  ...revealDelay(120 + idx * 65),
                   width: '100%',
                   display: 'flex',
                   alignItems: 'center',
@@ -2549,7 +2631,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 30 (1:524) — Frame 1171275536 (123HERO 2 Overlay Text + CTA) */}
       <div
         data-node-id="1:524"
+        data-reveal="up"
         style={{
+          ...revealDelay(120),
           position: 'absolute',
           left: '1038px',
           top: '3511px',
@@ -2638,7 +2722,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             <div
               key={mod.id}
               data-node-id={mod.nodeId}
+              data-reveal="up"
               style={{
+                ...revealDelay(Math.min(idx * 40, 320)),
                 width: '100%',
                 backgroundColor: '#3a5c7c',
                 borderRadius: '25px',
@@ -2743,7 +2829,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
             <div
               key={item.id}
               data-node-id={item.nodeId}
+              data-reveal="up"
               style={{
+                ...revealDelay(Math.min(idx * 45, 360)),
                 width: '100%',
                 backgroundColor: '#f4ebb4',
                 border: '1px solid rgba(127, 124, 104, 0.15)',
@@ -2825,6 +2913,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 33 (1:687) — Frame 47 (BONOS EXCLUSIVOS Heading) */}
       <div
         data-node-id="1:687"
+        data-reveal="up"
         style={{
           position: 'absolute',
           left: '320px',
@@ -2859,7 +2948,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 34 (1:689) — Frame 1171275540 (Hero Headline, Subtitle, CTA) */}
       <div
         data-node-id="1:689"
+        data-reveal="up"
         style={{
+          ...revealDelay(110),
           position: 'absolute',
           left: '321px',
           top: '183px',
@@ -2939,7 +3030,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 35 (1:697) — Frame 1171275541 (Hero Bottom-Left Pill) */}
       <div
         data-node-id="1:697"
+        data-reveal="up"
         style={{
+          ...revealDelay(280),
           position: 'absolute',
           left: '311px',
           top: '758px',
@@ -2979,7 +3072,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 36 (1:709) — Frame 1171275538 (+1000 creadores Hero) */}
       <div
         data-node-id="1:709"
+        data-reveal="up"
         style={{
+          ...revealDelay(210),
           position: 'absolute',
           left: '321px',
           top: '637px',
@@ -2994,7 +3089,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 37 (1:729) — Frame 1171275533 (Hero Top Announcement) */}
       <div
         data-node-id="1:729"
+        data-reveal="up"
         style={{
+          ...revealDelay(50),
           position: 'absolute',
           left: '321px',
           top: '54px',
@@ -3060,7 +3157,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 38 (1:735) — Frame 1171275544 (Gallery Row 1) */}
       <div
         data-node-id="1:735"
+        data-reveal="left"
         style={{
+          ...revealDelay(60),
           position: 'absolute',
           left: '-100px',
           top: `${5783.808 + modDelta}px`,
@@ -3090,7 +3189,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 39 (1:742) — Frame 1171275545 (Gallery Row 2) */}
       <div
         data-node-id="1:742"
+        data-reveal="right"
         style={{
+          ...revealDelay(140),
           position: 'absolute',
           left: '-213px',
           top: `${6224.808 + modDelta}px`,
@@ -3120,7 +3221,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 40 (1:749) — Frame 1171275549 (WhatsApp Support Card) */}
       <div
         data-node-id="1:749"
+        data-reveal="pop"
         style={{
+          ...revealDelay(120),
           position: 'absolute',
           left: '321px',
           top: `${11990.412 + modDelta}px`,
@@ -3225,7 +3328,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       {/* Layer 41 (1:762) — Frame 1171275552 (Footer) */}
       <footer
         data-node-id="1:762"
+        data-reveal="up"
         style={{
+          ...revealDelay(90),
           position: 'absolute',
           left: '321px',
           top: `${12888.512 + modDelta + Math.max(0, faqDelta)}px`,
@@ -3312,7 +3417,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:776"
         data-name="123Camada 2 3"
+        data-reveal="accent"
         style={{
+          ...revealDelay(120),
           position: 'absolute',
           left: '248px',
           top: '5174px',
@@ -3333,7 +3440,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:777"
         data-name="Camada 5 1"
+        data-reveal="fade"
         style={{
+          ...revealDelay(140),
           position: 'absolute',
           left: '453.286px',
           top: '2010px',
@@ -3355,7 +3464,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:778"
         data-name="Camada 5 2"
+        data-reveal="fade"
         style={{
+          ...revealDelay(220),
           position: 'absolute',
           left: '1236.49px',
           top: '2119px',
@@ -3376,7 +3487,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:779"
         data-name="Camada 4 copiar 2 3"
+        data-reveal="fade"
         style={{
+          ...revealDelay(80),
           position: 'absolute',
           left: '320px',
           top: `${5693 + modDelta}px`,
@@ -3397,7 +3510,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
       <div
         data-node-id="1:780"
         data-name="Camada 4 copiar 2 4"
+        data-reveal="fade"
         style={{
+          ...revealDelay(100),
           position: 'absolute',
           left: '1489px',
           top: '1682px',

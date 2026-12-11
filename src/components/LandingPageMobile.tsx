@@ -10,6 +10,10 @@ import {
 import { CrossedRibbons } from './CrossedRibbons';
 import { CtaButton } from './CtaButton';
 import { SocialProofBadge } from './SocialProofBadge';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+
+const revealDelay = (ms: number): React.CSSProperties =>
+  ms > 0 ? ({ '--reveal-delay': `${ms}ms` } as React.CSSProperties) : {};
 
 interface LandingPageMobileProps {
   openModules: Record<string, boolean>;
@@ -260,6 +264,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
   onWhatsappClick,
   onVideoClick,
 }) => {
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const modulesRef = useRef<HTMLDivElement | null>(null);
   const faqRef = useRef<HTMLDivElement | null>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
@@ -299,8 +304,11 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
 
   const totalHeight = 18404 + modDelta + faqDelta;
 
+  useScrollReveal(stageRef, totalHeight);
+
   return (
     <div
+      ref={stageRef}
       data-node-id="1:792"
       data-name="MOBILE"
       style={{
@@ -315,6 +323,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:793"
         data-name="123HERO 1"
+        data-reveal="zoom-soft"
         style={{
           position: 'absolute',
           left: '-342px',
@@ -342,7 +351,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 2 (1:794) — Frame 1171275540 (Hero Headline, Subhead & Primary CTA) */}
       <div
         data-node-id="1:794"
+        data-reveal="up"
         style={{
+          ...revealDelay(80),
           position: 'absolute',
           left: '20px',
           top: '385px',
@@ -414,7 +425,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 3 (1:801) — Frame 1171275538 (+1000 creadores Hero) */}
       <div
         data-node-id="1:801"
+        data-reveal="up"
         style={{
+          ...revealDelay(160),
           position: 'absolute',
           left: '96px',
           top: '833px',
@@ -429,7 +442,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 4 (1:821) — Frame 1171275541 (Briefcase Highlight Row) */}
       <div
         data-node-id="1:821"
+        data-reveal="up"
         style={{
+          ...revealDelay(220),
           position: 'absolute',
           left: '40px',
           top: '931px',
@@ -503,7 +518,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Bottom Text + CTA (1:836) */}
         <div
           data-node-id="1:836"
+          data-reveal="up"
           style={{
+            ...revealDelay(100),
             position: 'absolute',
             left: '30px',
             top: '1043px',
@@ -540,6 +557,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Yellow Sunburst (1:841) */}
         <div
           data-node-id="1:841"
+          data-reveal="accent"
           style={{
             position: 'absolute',
             left: '320px',
@@ -559,7 +577,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Heading (1:843) */}
         <p
           data-node-id="1:843"
+          data-reveal="left"
           style={{
+            ...revealDelay(60),
             position: 'absolute',
             left: '44px',
             top: '67px',
@@ -579,7 +599,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Pink Squiggle Flipped (1:844) */}
         <div
           data-node-id="1:844"
+          data-reveal="fade"
           style={{
+            ...revealDelay(140),
             position: 'absolute',
             left: '266px',
             top: '1263px',
@@ -600,6 +622,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 6 (1:846) — Frame 12 (Checklist Yellow Card) */}
       <div
         data-node-id="1:846"
+        data-reveal="pop"
         style={{
           position: 'absolute',
           left: '45px',
@@ -620,7 +643,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           <div
             key={MOBILE_CHECKLIST_IDS[idx]}
             data-node-id={MOBILE_CHECKLIST_IDS[idx]}
+            data-reveal="up"
             style={{
+              ...revealDelay(80 + idx * 60),
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -682,6 +707,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       >
         <p
           data-node-id="1:878"
+          data-reveal="left"
           style={{
             width: '408px',
             fontFamily: 'var(--font-display)',
@@ -699,7 +725,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
 
         <div
           data-node-id="1:879"
+          data-reveal="up"
           style={{
+            ...revealDelay(100),
             width: '440px',
             fontFamily: 'var(--font-sans)',
             color: '#f5f5e8',
@@ -734,6 +762,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:880"
         data-name="1.HERO3 1"
+        data-reveal="zoom-soft"
         style={{
           position: 'absolute',
           left: '-280px',
@@ -762,7 +791,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:881"
         data-name="Camada 5 1"
+        data-reveal="fade"
         style={{
+          ...revealDelay(120),
           position: 'absolute',
           left: '39.21px',
           top: '2974px',
@@ -783,7 +814,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:882"
         data-name="Camada 5 2"
+        data-reveal="fade"
         style={{
+          ...revealDelay(200),
           position: 'absolute',
           left: '439.546px',
           top: '3214px',
@@ -865,11 +898,13 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               gap: '10px',
             }}
           >
-            {MOBILE_MONETIZE_CARDS.map((card) => (
+            {MOBILE_MONETIZE_CARDS.map((card, idx) => (
               <div
                 key={card.id}
                 data-node-id={card.nodeId}
+                data-reveal="pop"
                 style={{
+                  ...revealDelay(Math.min(idx * 55, 220)),
                   width: `${card.width}px`,
                   height: `${card.height}px`,
                   backgroundColor: '#4f4235',
@@ -947,7 +982,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Bottom Copy + CTA (1:936) */}
         <div
           data-node-id="1:936"
+          data-reveal="up"
           style={{
+            ...revealDelay(80),
             position: 'absolute',
             left: '30px',
             top: '2008px',
@@ -983,6 +1020,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Yellow Sunburst (1:941) */}
         <div
           data-node-id="1:941"
+          data-reveal="accent"
           style={{
             position: 'absolute',
             left: '320px',
@@ -1002,7 +1040,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Title (1:943) */}
         <p
           data-node-id="1:943"
+          data-reveal="left"
           style={{
+            ...revealDelay(60),
             position: 'absolute',
             left: '44px',
             top: '67px',
@@ -1039,6 +1079,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* BONOS Heading (1:946) */}
         <div
           data-node-id="1:946"
+          data-reveal="up"
           style={{
             position: 'absolute',
             left: '221px',
@@ -1079,6 +1120,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               key={card.nodeId}
               data-node-id={card.nodeId}
               data-name="BONUS"
+              data-reveal="pop"
               style={{
                 width: '380px',
                 height: '410px',
@@ -1206,8 +1248,10 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <div
           ref={carouselRef}
           data-node-id="1:991"
+          data-reveal="up"
           className="lp-no-scrollbar"
           style={{
+            ...revealDelay(80),
             position: 'absolute',
             left: '0px',
             top: '2614px',
@@ -1288,7 +1332,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 13 (1:1105) — Frame 1171275536 (123HERO 2 Overlay Text + CTA) */}
       <div
         data-node-id="1:1105"
+        data-reveal="up"
         style={{
+          ...revealDelay(90),
           position: 'absolute',
           left: '20px',
           top: '6080px',
@@ -1363,6 +1409,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 14 (1:1112) — Testimonials Heading layered over 1:945 */}
       <p
         data-node-id="1:1112"
+        data-reveal="up"
         style={{
           position: 'absolute',
           left: '50px',
@@ -1387,6 +1434,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:1113"
         data-name="Camada 4 copiar 2 4"
+        data-reveal="fade"
         style={{
           position: 'absolute',
           left: '320px',
@@ -1408,6 +1456,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:1114"
         data-name="123HERO 2"
+        data-reveal="zoom-soft"
         style={{
           position: 'absolute',
           left: '-103px',
@@ -1454,7 +1503,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             <div
               key={mod.id}
               data-node-id={MOBILE_MODULE_NODE_IDS[idx]}
+              data-reveal="up"
               style={{
+                ...revealDelay(Math.min(idx * 35, 240)),
                 width: '100%',
                 backgroundColor: '#3a5c7c',
                 borderRadius: '25px',
@@ -1539,6 +1590,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 18 (1:1208) — Frame 1171275535 (5 Summary Features Card + CTA + Social Proof) */}
       <div
         data-node-id="1:1208"
+        data-reveal="pop"
         style={{
           position: 'absolute',
           left: '20px',
@@ -1591,7 +1643,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               <div
                 key={MOBILE_SUMMARY_NODE_IDS[idx]}
                 data-node-id={MOBILE_SUMMARY_NODE_IDS[idx]}
+                data-reveal="up"
                 style={{
+                  ...revealDelay(80 + idx * 55),
                   width: '100%',
                   display: 'flex',
                   alignItems: 'center',
@@ -1645,7 +1699,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 19 (1:1256) — Frame 1171275544 (Gallery Row 1) */}
       <div
         data-node-id="1:1256"
+        data-reveal="left"
         style={{
+          ...revealDelay(50),
           position: 'absolute',
           left: '-460.158px',
           top: `${8977 + modDelta}px`,
@@ -1675,7 +1731,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 20 (1:1263) — Frame 1171275545 (Gallery Row 2) */}
       <div
         data-node-id="1:1263"
+        data-reveal="right"
         style={{
+          ...revealDelay(110),
           position: 'absolute',
           left: '-526.445px',
           top: `${9235.692 + modDelta}px`,
@@ -1719,6 +1777,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       >
         <p
           data-node-id="1:1271"
+          data-reveal="up"
           style={{
             width: '440px',
             fontFamily: 'var(--font-display)',
@@ -1775,11 +1834,13 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
                 gap: '15px',
               }}
             >
-              {MOBILE_STACK_ROWS.map((row) => (
+              {MOBILE_STACK_ROWS.map((row, idx) => (
                 <div
                   key={row.id}
                   data-node-id={row.nodeId}
+                  data-reveal="up"
                   style={{
+                    ...revealDelay(Math.min(idx * 40, 320)),
                     width: '100%',
                     display: 'flex',
                     alignItems: 'center',
@@ -1831,7 +1892,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             {/* Dark Brown Total Pill (1:1333) */}
             <div
               data-node-id="1:1333"
+              data-reveal="pop"
               style={{
+                ...revealDelay(120),
                 width: '380px',
                 backgroundColor: '#4f4235',
                 borderRadius: '15px',
@@ -1910,6 +1973,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           >
             <p
               data-node-id="1:1338"
+              data-reveal="up"
               style={{
                 width: '380px',
                 fontFamily: 'var(--font-display)',
@@ -1925,7 +1989,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             </p>
             <p
               data-node-id="1:1339"
+              data-reveal="price"
               style={{
+                ...revealDelay(140),
                 width: '818px',
                 fontFamily: 'var(--font-display)',
                 fontWeight: 700,
@@ -1949,7 +2015,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           {/* Bottom Warning Strip (1:1343) */}
           <div
             data-node-id="1:1343"
+            data-reveal="fade"
             style={{
+              ...revealDelay(160),
               position: 'absolute',
               left: '0px',
               top: '1470px',
@@ -2035,7 +2103,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <div
           data-node-id="1:1351"
           data-name="STAR"
+          data-reveal="accent"
           style={{
+            ...revealDelay(160),
             position: 'absolute',
             left: '-102px',
             top: `${1720 + faqDelta}px`,
@@ -2055,7 +2125,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <div
           data-node-id="1:1353"
           data-name="WHATSAPP"
+          data-reveal="pop"
           style={{
+            ...revealDelay(80),
             position: 'absolute',
             left: '28px',
             top: `${1531 + faqDelta}px`,
@@ -2157,7 +2229,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* PREGUNTAS Y RESPUESTAS Heading (1:1367) */}
         <div
           data-node-id="1:1367"
+          data-reveal="up"
           style={{
+            ...revealDelay(60),
             position: 'absolute',
             left: 'calc(50% - 2.5px)',
             transform: 'translateX(-50%)',
@@ -2180,6 +2254,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <div
           data-node-id="1:1368"
           data-name="ONDINHAS"
+          data-reveal="fade"
           style={{
             position: 'absolute',
             left: '178px',
@@ -2218,7 +2293,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
               <div
                 key={item.id}
                 data-node-id={MOBILE_FAQ_NODE_IDS[idx]}
+                data-reveal="up"
                 style={{
+                  ...revealDelay(Math.min(idx * 40, 260)),
                   width: '100%',
                   backgroundColor: '#f4ebb4',
                   border: '1px solid rgba(127, 124, 104, 0.15)',
@@ -2299,7 +2376,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Footer (1:1433) */}
         <footer
           data-node-id="1:1433"
+          data-reveal="up"
           style={{
+            ...revealDelay(80),
             position: 'absolute',
             left: '28px',
             top: `${1987 + faqDelta}px`,
@@ -2485,7 +2564,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             {/* Phones Mockup behind Pau (1:1507) */}
             <div
               data-node-id="1:1507"
+              data-reveal="up"
               style={{
+                ...revealDelay(60),
                 position: 'absolute',
                 left: '149.2px',
                 top: '269.54px',
@@ -2511,7 +2592,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
             {/* Paula Photo Cutout (1:1508) */}
             <div
               data-node-id="1:1508"
+              data-reveal="up"
               style={{
+                ...revealDelay(140),
                 position: 'absolute',
                 left: '153.95px',
                 top: '275.15px',
@@ -2538,7 +2621,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
           {/* Glass Badge @pauufukuda (1:1509) */}
           <div
             data-node-id="1:1509"
+            data-reveal="pop"
             style={{
+              ...revealDelay(220),
               position: 'absolute',
               left: '311.43px',
               top: '578.82px',
@@ -2668,7 +2753,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         >
           <div
             data-node-id="1:1520"
+            data-reveal="left"
             style={{
+              ...revealDelay(60),
               width: '389px',
               fontFamily: 'var(--font-display)',
               fontWeight: 700,
@@ -2684,7 +2771,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
 
           <div
             data-node-id="1:1521"
+            data-reveal="up"
             style={{
+              ...revealDelay(140),
               width: '100%',
               fontFamily: 'var(--font-sans)',
               color: '#4f4235',
@@ -2734,9 +2823,11 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         {/* Bottom IG Stories UI Icons Bar (1:1525) */}
         <img
           data-node-id="1:1525"
+          data-reveal="fade"
           src="/assets/ig-ui-bar.svg"
           alt=""
           style={{
+            ...revealDelay(160),
             position: 'absolute',
             left: '51px',
             top: '1259px',
@@ -2752,7 +2843,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:1538"
         data-name="123Camada 2 4"
+        data-reveal="accent"
         style={{
+          ...revealDelay(100),
           position: 'absolute',
           left: '302px',
           top: `${12830.227 + modDelta}px`,
@@ -2773,7 +2866,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       <div
         data-node-id="1:1539"
         data-name="123Camada 2 5"
+        data-reveal="accent"
         style={{
+          ...revealDelay(100),
           position: 'absolute',
           left: '-68px',
           top: '6691.227px',
@@ -2803,6 +2898,7 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         <div
           data-node-id="1:1541"
           data-name="Camada 4 copiar 2 3"
+          data-reveal="fade"
           style={{
             position: 'absolute',
             left: '177px',
@@ -2819,7 +2915,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
         </div>
         <div
           data-node-id="1:1543"
+          data-reveal="up"
           style={{
+            ...revealDelay(70),
             position: 'absolute',
             left: '50%',
             transform: 'translateX(-50%)',
@@ -2843,7 +2941,9 @@ export const LandingPageMobile: React.FC<LandingPageMobileProps> = ({
       {/* Layer 27 (1:1544) — Frame 1171275773 (Floating Yellow Hero Bar) */}
       <div
         data-node-id="1:1544"
+        data-reveal="pop"
         style={{
+          ...revealDelay(260),
           position: 'absolute',
           left: '10px',
           top: '716px',

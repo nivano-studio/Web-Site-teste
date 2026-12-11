@@ -34,6 +34,8 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
   onWhatsappClick,
   onVideoClick,
 }) => {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const floatingBarRef = useRef<HTMLDivElement | null>(null);
   const modulesRef = useRef<HTMLDivElement | null>(null);
   const faqRef = useRef<HTMLDivElement | null>(null);
   const [modDelta, setModDelta] = useState(0);
@@ -64,9 +66,90 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
   }, [openModules, openFaqs]);
 
   const totalHeight = 13044 + modDelta + faqDelta;
+  const totalHeightRef = useRef(totalHeight);
+  totalHeightRef.current = totalHeight;
+  const floatingOffsetRef = useRef(0);
+  const floatingSyncRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    const BASE_TOP = 752;
+    const BAR_HEIGHT = 76.202;
+    const VIEWPORT_BOTTOM_PAD = 24;
+
+    let targetOffsetY = 0;
+    let rafId: number | null = null;
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const computeTargetOffset = () => {
+      if (window.scrollY <= 2) return 0;
+      const stageEl = stageRef.current;
+      if (!stageEl) return 0;
+      const stageRect = stageEl.getBoundingClientRect();
+      const actualScale = stageRect.width > 0 ? stageRect.width / 1920 : 1;
+      const maxViewportTop = Math.max(
+        24,
+        window.innerHeight - BAR_HEIGHT * actualScale - VIEWPORT_BOTTOM_PAD,
+      );
+      const desiredViewportTop = Math.min(BASE_TOP * actualScale, maxViewportTop);
+      const desiredStageY = (desiredViewportTop - stageRect.top) / actualScale;
+      const maxStageOffset = Math.max(0, totalHeightRef.current - BASE_TOP - BAR_HEIGHT - 24);
+      return Math.max(0, Math.min(desiredStageY - BASE_TOP, maxStageOffset));
+    };
+
+    const applyBarStyle = (offsetY: number) => {
+      const barEl = floatingBarRef.current;
+      if (!barEl) return;
+      barEl.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+      if (offsetY > 4) {
+        barEl.style.boxShadow =
+          'inset 0 0 0 1px rgba(79, 66, 53, 0.14), 0px 14px 34px rgba(79, 66, 53, 0.28), 0px 4px 12px rgba(0, 0, 0, 0.14)';
+      } else {
+        barEl.style.boxShadow = 'none';
+      }
+    };
+
+    const step = () => {
+      const diff = targetOffsetY - floatingOffsetRef.current;
+      if (reducedMotion || Math.abs(diff) < 0.08) {
+        floatingOffsetRef.current = targetOffsetY;
+        applyBarStyle(floatingOffsetRef.current);
+        rafId = null;
+        return;
+      }
+      floatingOffsetRef.current += diff * 0.14;
+      applyBarStyle(floatingOffsetRef.current);
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const scheduleUpdate = () => {
+      targetOffsetY = computeTargetOffset();
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    floatingSyncRef.current = scheduleUpdate;
+    scheduleUpdate();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      floatingSyncRef.current = null;
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
+    floatingSyncRef.current?.();
+  }, [totalHeight]);
 
   return (
     <div
+      ref={stageRef}
       data-node-id="1:2"
       data-name="LP -Paula"
       style={{
@@ -3331,6 +3414,7 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
 
       {/* Layer 47 (1:781) — Frame 1171275552 (Hero Bottom-Right Yellow Floating Bar) */}
       <div
+        ref={floatingBarRef}
         data-node-id="1:781"
         style={{
           position: 'absolute',
@@ -3345,7 +3429,9 @@ export const LandingPageDesktop: React.FC<LandingPageDesktopProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          zIndex: 47,
+          zIndex: 90,
+          willChange: 'transform',
+          transition: 'box-shadow 0.25s ease',
         }}
       >
         <div

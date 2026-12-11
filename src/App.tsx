@@ -5,7 +5,7 @@ import { FAQ_ITEMS, PROGRAM_MODULES } from './data/landingData';
 
 const DESKTOP_DESIGN_WIDTH = 1920;
 const MOBILE_DESIGN_WIDTH = 480;
-const MIN_DESKTOP_ZOOM = 0.9;
+const MIN_DESKTOP_ZOOM = 0.95;
 const MAX_DESKTOP_ZOOM = 2.0;
 
 export function App() {
@@ -74,7 +74,7 @@ export function App() {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       setDesktopZoom((prev) => {
-        const next = e.deltaY < 0 ? prev + 0.1 : prev - 0.1;
+        const next = e.deltaY < 0 ? prev + 0.05 : prev - 0.05;
         return Math.min(MAX_DESKTOP_ZOOM, Math.max(MIN_DESKTOP_ZOOM, Math.round(next * 100) / 100));
       });
     };
@@ -84,12 +84,12 @@ export function App() {
       if (e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') {
         e.preventDefault();
         setDesktopZoom((prev) =>
-          Math.min(MAX_DESKTOP_ZOOM, Math.round((prev + 0.1) * 100) / 100),
+          Math.min(MAX_DESKTOP_ZOOM, Math.round((prev + 0.05) * 100) / 100),
         );
       } else if (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') {
         e.preventDefault();
         setDesktopZoom((prev) =>
-          Math.max(MIN_DESKTOP_ZOOM, Math.round((prev - 0.1) * 100) / 100),
+          Math.max(MIN_DESKTOP_ZOOM, Math.round((prev - 0.05) * 100) / 100),
         );
       } else if (e.key === '0' || e.code === 'Numpad0') {
         e.preventDefault();
